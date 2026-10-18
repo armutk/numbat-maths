@@ -1,6 +1,6 @@
 // Offline-first service worker: precache the app shell, serve from cache, refresh in the background.
 // Voice clips and SFX are cached best-effort in a second pass so one missing file never blocks install.
-const VERSION = 'numbat-maths-v7';
+const VERSION = 'numbat-maths-v8';
 const SHELL = [
   './',
   './index.html',

@@ -172,7 +172,7 @@ function home() {
     h('span', { class: 'pip-cta-icon', html: ICON_CHAT }), h('span', { class: 'pip-cta-text' }, h('b', {}, 'Talk to Pip'), h('small', {}, cap.blocked ? 'Pip is resting' : 'Share things out together')));
   const cam = h('button', { class: 'pip-cta pip-cta-cam', disabled: cap.blocked || !online, onClick: () => startPip('camera') },
     h('span', { class: 'pip-cta-icon', html: ICON_CAM }), h('span', { class: 'pip-cta-text' }, h('b', {}, 'Show Pip something'), h('small', {}, 'Crackers, toys, anything!')));
-  const adventure = h('button', { class: 'adventure-card', disabled: !!savedQuest, onClick: () => showAdventurePicker() },
+  const adventure = h('button', { class: 'adventure-card', onClick: () => showAdventurePicker() },
     h('span', { class: 'adventure-mark' }, String(ADVENTURES.length)),
     h('span', { class: 'adventure-copy' }, h('b', {}, 'Story adventures'), h('small', {}, 'Choose a maths story with Pip')),
     h('span', { class: 'adventure-go', html: icons.play }),
@@ -184,7 +184,7 @@ function home() {
     const maxL = Math.max(...m.skills.map((s) => s.maxLevel || 4));
     const seen = m.skills.some((s) => store.skill(s.id).total > 0);
     const dots = h('span', { class: 'levels' }, ...Array.from({ length: maxL }, (_, k) => h('i', { class: k < Math.round(avg) && seen ? 'on' : '' })));
-    const el = h('button', { class: `island ${m.id === 'sharing' ? 'is-hero' : ''}`, disabled: !!savedQuest, style: { '--island': `var(--${m.colour})`, '--island-deep': `var(--${m.colour}-deep)`, '--island-soft': `var(--${m.colour}-soft)` }, onClick: () => startQuest(m) },
+    const el = h('button', { class: `island ${m.id === 'sharing' ? 'is-hero' : ''}`, style: { '--island': `var(--${m.colour})`, '--island-deep': `var(--${m.colour}-deep)`, '--island-soft': `var(--${m.colour}-soft)` }, onClick: () => openIsland(m, savedQuest) },
       h('div', { class: 'island-art', html: m.art }),
       h('div', { class: 'island-body' }, h('h2', {}, m.title), h('div', { class: 'island-meta' }, h('span', {}, m.tagline), dots)),
     );
@@ -213,6 +213,13 @@ function home() {
   s._askPip = () => { if (!cap.blocked && online) startPip('lesson'); else { say(line); } };
   setTimeout(() => { if (current === s) say(line); }, 500);
   return s;
+}
+
+// Islands stay tappable while a quest is saved (iPad report 18 Oct: disabled islands read as "taps don't work").
+// Same practice world as the saved quest: pick it back up. Any other world: start it (it replaces the saved quest).
+function openIsland(mod, savedQuest) {
+  if (savedQuest && savedQuest.mode === 'standard' && savedQuest.moduleId === mod.id) resumeQuest();
+  else startQuest(mod);
 }
 
 function showAdventurePicker() {

@@ -22,8 +22,9 @@ export function norm(s) {
     .replace(/…/g, '...').replace(/\s+/g, ' ').trim().replace(/[.!?]+$/g, '').trim();
 }
 
+// no regex lookbehind: it is a parse-time SyntaxError on iPadOS < 16.4 and would stop the whole app loading
 export function splitSentences(text) {
-  return String(text ?? '').replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean);
+  return String(text ?? '').replace(/\s+/g, ' ').trim().replace(/([.!?]) /g, '$1\n').split('\n').map((s) => s.trim()).filter(Boolean);
 }
 
 function numKey(tok) {

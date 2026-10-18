@@ -33,6 +33,7 @@ Tests (Playwright; Chromium runs natively, WebKit runs through Docker with `test
 - `tests/board-check.mjs` whiteboard API + touch drags + screenshots.
 - `tests/drag-fuzz.mjs` adversarial touch fuzzing of every module (gate for deploys).
 - `tests/qa-*.mjs`, `tests/qa-fuzz-all-live.sh`: layout (Ask Pip overlap), audio, voice coverage (`qa-voice-cover.mjs`), service worker, live drag fuzz.
+- `tests/ipad-taps-check.mjs` (WebKit, `tests/run-webkit.sh`): iPad (gen 7) touch taps on every primary button in both orientations, including Home with a saved quest.
 - `tests/touch-check.mjs`, `tests/audio-check.mjs`, `tests/voice-check.mjs`, `tests/play.mjs` (scripted practice quest).
 - `tests/quest-persistence.mjs`, `tests/stale-callback-check.mjs`: exact resume, corrupt-save recovery, wrong/help state, celebration reload, and stale async callback protection.
 - `tests/adventure-check.mjs`, `tests/reasoning-check.mjs`, `tests/explore-check.mjs`: connected story, reasoning challenges, and the four new curriculum activities.
