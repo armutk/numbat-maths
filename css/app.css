@@ -685,3 +685,84 @@ input { font: inherit; }
   .home-hero .mascot { width: 96px; }
   .prompt .mascot-sm { width: 64px; }
 }
+
+/* Practice layout A. Keep the third slot clear for the floating help button. */
+.quest:not(.pip-screen) > .actions {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 14px;
+  justify-items: center;
+}
+.quest:not(.pip-screen) > .actions .demo-help-button { justify-self: start; margin: 0; --btn-fg: #201b34; }
+.quest:not(.pip-screen) > .actions .btn-green { grid-column: 2; --btn-fg: var(--ink); }
+@media (orientation: portrait) {
+  .quest:not(.pip-screen) > .actions { margin-right: 104px; padding-left: 104px; }
+  .quest:not(.pip-screen) > .actions .demo-help-button { margin-left: -104px; }
+}
+@media (max-width: 600px) {
+  .quest:not(.pip-screen) > .actions { grid-template-columns: minmax(0, 1fr); padding-left: 0; }
+  .quest:not(.pip-screen) > .actions .btn-green, .quest:not(.pip-screen) > .actions .demo-help-button { grid-column: 1; justify-self: center; margin: 0; }
+}
+
+/* The bowl also needs a slot. Size pieces from the dish they are in after a drop. */
+.sharing-stage .plates {
+  display: grid; grid-template-columns: repeat(var(--slots), minmax(0, 1fr));
+  width: min(100%, var(--row-max, 1180px)); align-self: center; gap: 12px;
+}
+.sharing-stage .plates[data-slots="1"] { --row-max: 430px; }
+.sharing-stage .plates[data-slots="2"] { --row-max: 818px; }
+.sharing-stage .plates[data-slots="3"] { --row-max: 984px; }
+.sharing-stage .plate { width: 100%; min-width: 0; container-type: inline-size; }
+.sharing-stage .plate-dish {
+  container-type: inline-size; min-height: min(var(--plate-h), 164px);
+  padding: 14px 12px; gap: 4px;
+}
+.sharing-stage .plate .count { top: -27px; right: 0; pointer-events: none; }
+.sharing-stage .count.is-odd { color: #201b34; }
+.sharing-stage .count.is-even, .sharing-stage .label { color: var(--ink); }
+.sharing-stage .sentence b { color: #a34218; }
+.sharing-stage .item { min-width: 44px; min-height: 44px; }
+.sharing-stage .plate-dish .item { width: min(var(--item), calc(50cqw - 2px)); height: auto; aspect-ratio: 1; }
+.sharing-stage .plate-dish .item svg { position: absolute; inset: 0; }
+.sharing-stage .item.ten { height: auto; aspect-ratio: 4 / 3; }
+.sharing-stage .plate-dish .item.ten { width: min(96px, 100cqw); }
+.sharing-stage .plates[data-slots="2"] .item.ten { width: min(96px, calc((100cqw - 8px) / 3)); }
+.sharing-stage .plates:is([data-slots="3"],[data-slots="4"]) .item.ten { width: min(96px, calc(50cqw - 2px)); }
+.sharing-stage .tray { min-height: 96px; }
+.sharing-stage .tray .item { width: min(var(--item), 64px); height: auto; aspect-ratio: 1; }
+.sharing-stage .tray .item.ten { width: min(8.5vw, 96px); aspect-ratio: 4 / 3; }
+.sharing-stage .tray .item svg { position: absolute; inset: 0; }
+@container (width < 160px) {
+  .sharing-stage .plate > .friend { margin-right: 22px; }
+  .sharing-stage .plate .count { font-size: 16px; min-width: 30px; height: 30px; top: -25px; padding: 0 5px; }
+}
+@media (orientation: portrait) {
+  .sharing-stage .plates:is([data-slots="5"],[data-slots="6"]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sharing-stage .plates[data-slots="6"] .item.ten { width: min(96px, calc(50cqw - 2px)); }
+}
+@media (max-width: 699px) {
+  .quest:has(.sharing-stage) { gap: 5px; }
+  .quest:has(.sharing-stage) .prompt { gap: 10px; padding: 4px 0; }
+  .quest:has(.sharing-stage) .prompt .mascot-sm { width: 50px; }
+  .quest:has(.sharing-stage) .speech-bubble { padding: 9px 12px; min-height: 56px; }
+  .quest:has(.sharing-stage) .speech-bubble p { font-size: 1.08rem; }
+  .sharing-stage { gap: 8px; }
+  .sharing-stage .plates { gap: 10px; padding: 0 0 10px; }
+  .sharing-stage .plates[data-slots="4"] { grid-template-columns: 1fr 1fr; }
+  .sharing-stage .plate .friend { width: 36px; }
+  .sharing-stage .plate .plate-dish { min-height: 94px; padding: 7px; }
+  .sharing-stage .plates[data-slots="6"] .plate-dish { min-height: 84px; padding-block: 5px; }
+  .sharing-stage .plate.basket:has(.label) .plate-dish { min-height: 68px; }
+  .quest:has(.sharing-stage):not(.pip-screen) { padding-bottom: calc(var(--safe-bottom) + 20px); }
+  .sharing-stage .plate .label { font-size: 16px; margin-top: 4px; }
+  .sharing-stage .plate-dish .item { max-width: 44px; }
+  .sharing-stage .plate-dish .item.ten { max-width: 60px; }
+  .sharing-stage .tray { min-height: 64px; padding: 6px; gap: 4px; }
+  .sharing-stage .tray .item { width: 44px; }
+  .sharing-stage .tray .item.ten { width: 52px; }
+  .sharing-stage .sentence { font-size: 19px; padding: 3px 0; text-wrap: balance; }
+  .sharing-stage .choices { gap: 12px; }
+}
+@media (max-height: 730px), (max-width: 385px) {
+  .screen.quest:has(.sharing-stage) { overflow-y: auto; touch-action: pan-y; }
+  .quest .stage:has(.sharing-stage) { flex: 1 0 auto; touch-action: pan-y; }
+  .sharing-stage { min-height: min-content; }
+}

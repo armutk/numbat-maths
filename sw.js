@@ -1,11 +1,11 @@
 // Offline-first service worker: precache the app shell, serve from cache, refresh in the background.
 // Voice clips and SFX are cached best-effort in a second pass so one missing file never blocks install.
-const VERSION = 'numbat-maths-v8';
+const VERSION = 'numbat-maths-v10';
 const SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './css/app.css', './css/board.css',
+  './css/app.css', './css/board.css', './css/pip.css',
   './js/app.js', './js/ui.js', './js/art.js', './js/audio.js', './js/voice.js', './js/drag.js', './js/store.js', './js/parent.js',
   './js/board.js', './js/tutor.js', './js/memory.js', './js/camera.js', './js/profile-config.js', './js/vendor/elevenlabs-client.mjs',
   './js/adventures.js', './js/demonstrations.js',

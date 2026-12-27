@@ -5,7 +5,7 @@ import { SETTINGS } from './profile-config.js';
 import * as mem from './memory.js';
 import * as camera from './camera.js';
 import { unlockAudio, duck, audioContext } from './audio.js';
-import { todayKey } from './ui.js';
+import { todayKey, numberChoices } from './ui.js';
 
 const DEV = new URLSearchParams(location.search).has('dev') || /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
 const log = (...a) => { if (DEV) console.info('[pip]', ...a); };
@@ -19,12 +19,14 @@ let lastSpokeAt = 0, lastMoveAt = 0;
 let moveBuffer = [], moveFlush = 0;
 let wrongStreak = 0;
 let micMode = 'mic';         // 'mic' | 'silent' (no permission: Pip talks, cannot hear)
+let appButtons = null;       // number buttons the app itself put up: null | 'fresh' | 'used'. Pip's own buttons are never tracked here.
 
 export const state = () => ({ live: !!conv, session, micMode });
 export function isLive() { return !!conv; }
 export function attachBoard(b) {
   if (board) { board.off?.('move', onMove); board.off?.('answer', onAnswer); board.off?.('reject', onReject); }
   board = b;
+  appButtons = null;
   if (!board) return;
   board.on?.('move', onMove);
   board.on?.('answer', onAnswer);
@@ -53,6 +55,7 @@ const clientTools = {
     const gs = (Array.isArray(groups) && groups.length ? groups : [{ name: mem.childName(), role: 'child' }, { name: 'Mum', role: 'mum' }]).slice(0, 6)
       .map((g, i) => ({ id: slug(g.name, i), name: String(g.name || `Friend ${i + 1}`).slice(0, 14), role: g.role || 'friend' }));
     const left = typeof leftovers === 'boolean' ? leftovers : (gs.length > 1 && count % gs.length !== 0);
+    appButtons = null;
     await board.setScene({ kind: 'share', items: { kind: String(item_kind || 'cookie').toLowerCase().replace(/\s+/g, ''), count }, groups: gs, leftovers: left, title });
     session && session.log.push({ t: Date.now(), type: 'scene', count, groups: gs.length, kind: item_kind });
     session && (session.problems += 1);
@@ -60,12 +63,12 @@ const clientTools = {
     armIdle();
     return toolResult(true, { state: board.describe() });
   },
-  async spawn_items({ kind, count, to_group }) { await board?.spawnItems(String(kind || 'cookie').toLowerCase(), Math.max(1, Math.min(60, Number(count) || 1)), { toGroup: to_group ? groupId(to_group) : undefined }); return toolResult(true, { state: board?.describe() }); },
-  async show_number_line({ from = 0, to = 20, mark }) { await board?.showNumberLine({ from: Number(from), to: Number(to), mark: mark == null ? undefined : Number(mark) }); return toolResult(true); },
-  async show_chart_120({ highlight = [], hide_from }) { await board?.showChart120({ highlight: (highlight || []).map(Number), hideFrom: hide_from == null ? undefined : Number(hide_from) }); return toolResult(true); },
-  async show_ten_frame({ filled = 0, second }) { await board?.showTenFrame({ filled: Number(filled), second: second == null ? undefined : Number(second) }); return toolResult(true); },
-  async show_choices({ options = [], prompt }) { await board?.showChoices((options || []).map(Number).slice(0, 4), { prompt }); return toolResult(true); },
-  async show_keypad({ max = 120 }) { await board?.showKeypad({ max: Number(max) || 120 }); return toolResult(true); },
+  async spawn_items({ kind, count, to_group }) { dropAppButtons(); await board?.spawnItems(String(kind || 'cookie').toLowerCase(), Math.max(1, Math.min(60, Number(count) || 1)), { toGroup: to_group ? groupId(to_group) : undefined }); return toolResult(true, { state: board?.describe() }); },
+  async show_number_line({ from = 0, to = 20, mark }) { appButtons = null; await board?.showNumberLine({ from: Number(from), to: Number(to), mark: mark == null ? undefined : Number(mark) }); return toolResult(true); },
+  async show_chart_120({ highlight = [], hide_from }) { appButtons = null; await board?.showChart120({ highlight: (highlight || []).map(Number), hideFrom: hide_from == null ? undefined : Number(hide_from) }); return toolResult(true); },
+  async show_ten_frame({ filled = 0, second }) { appButtons = null; await board?.showTenFrame({ filled: Number(filled), second: second == null ? undefined : Number(second) }); return toolResult(true); },
+  async show_choices({ options = [], prompt }) { appButtons = null; await board?.showChoices((options || []).map(Number).slice(0, 4), { prompt }); return toolResult(true); },
+  async show_keypad({ max = 120 }) { appButtons = null; await board?.showKeypad({ max: Number(max) || 120 }); return toolResult(true); },
   async highlight({ target }) {
     let t = String(target || '');
     if (/^group:/i.test(t)) t = `group:${groupId(t)}`;
@@ -74,6 +77,7 @@ const clientTools = {
     return toolResult(true);
   },
   async demonstrate_move({ from = 'tray', to, count = 1 }) {
+    dropAppButtons();
     const f = /^tray$/i.test(from) ? 'tray' : /^(bowl|leftovers)$/i.test(from) ? 'leftovers' : `group:${groupId(from)}`;
     const t = /^all-groups$/i.test(to) ? 'all-groups' : /^tray$/i.test(to) ? 'tray' : /^(bowl|leftovers)$/i.test(to) ? 'leftovers' : `group:${groupId(to)}`;
     await board?.demonstrateMove({ from: f, to: t, count: Math.max(1, Math.min(20, Number(count) || 1)) });
@@ -82,7 +86,7 @@ const clientTools = {
   },
   async show_counts({ on = true }) { await board?.showCounts(!!on); return toolResult(true); },
   async celebrate({ level = 'small' }) { await board?.celebrate(level === 'big' ? 'big' : 'small'); return toolResult(true); },
-  async clear_board() { await board?.clear(); return toolResult(true); },
+  async clear_board() { appButtons = null; await board?.clear(); return toolResult(true); },
   async get_board_state() { return toolResult(true, { state: board?.describe?.() || 'empty board', detail: board?.getState?.() }); },
   async open_camera() { try { await ui.onCamera?.(true); return toolResult(true); } catch (e) { return toolResult(false, { error: String(e?.message || e) }); } },
   async close_camera() { await ui.onCamera?.(false); return toolResult(true); },
@@ -103,8 +107,38 @@ const clientTools = {
   async end_session({ reason } = {}) { setTimeout(() => stop(reason || 'done'), 1200); return toolResult(true); },
 };
 
+/* ---------- number buttons the app puts up itself ----------
+   Pip asks out loud and may not show buttons, and her voice is not always heard (no microphone permission, a noisy
+   room). So the app never leaves a number question with nothing to tap. See docs/pip-answer-buttons.md. */
+
+/** The share is finished and fair: something on every plate, the same on each, and too few in Pip's bowl to go round again. */
+function shareDone(st) {
+  return !!st && st.scene === 'share' && st.tray === 0 && st.equal === true && st.groups.length > 0 && st.groups[0].count > 0
+    && (!st.leftovers || st.leftovers.count < st.groups.length);
+}
+const NUMBER_QUESTION = /\bhow (many|much)\b|\b(what|which) number\b|\bleft ?over\b|\bwhat comes (next|after|before)\b|\bwhich one is missing\b/i;
+/** Does one sentence of Pip's line ask for a number? Praise such as "Three each and one left over." must not count. */
+function asksForNumber(line) {
+  return (String(line).match(/[^.!?]*[.!?]+/g) || []).some((sentence) => sentence.trim().endsWith('?') && NUMBER_QUESTION.test(sentence));
+}
+/** The app's buttons were for the board as it was. Once the pieces change they go; Pip's own buttons stay. */
+function dropAppButtons() {
+  if (!appButtons) return;
+  appButtons = null;
+  board?.hideInput?.();
+}
+function offerNumberPad(line) {
+  const st = board?.getState?.();
+  if (!st || !asksForNumber(line)) return;
+  if (st.scene === 'share' && st.tray > 0) return;           // she answers by sharing first
+  if (st.under && appButtons !== 'used') return;             // buttons are already there to tap
+  appButtons = 'fresh';
+  board.showKeypad({ max: 120 });
+}
+
 /* ---------- board events -> agent ---------- */
 function onMove(e) {
+  dropAppButtons();
   lastMoveAt = Date.now();
   armIdle();
   conv?.sendUserActivity?.();
@@ -124,7 +158,14 @@ function flushMoves() {
   if (st && st.tray === 0 && st.scene === 'share') {
     // tray empty: this is a natural checkpoint, Pip should respond
     if (st.equal) session?.log.push({ t: Date.now(), type: 'equal' });
-    conv.sendUserMessage(`${text} The tray is empty. ${st.equal ? 'All plates have the same number.' : 'The plates are NOT equal yet.'} React to how she did it, and ask her how many each one has.`);
+    let buttons = '';
+    if (shareDone(st) && !st.under) {
+      const options = numberChoices(st.groups[0].count, 3, 1, 120).sort((a, b) => a - b);
+      appButtons = 'fresh';
+      board.showChoices(options, { prompt: 'How many each?' });
+      buttons = ` The number buttons ${options.join(', ')} are on the screen for "How many each?", so she can tap one or say it.`;
+    }
+    conv.sendUserMessage(`${text} The tray is empty. ${st.equal ? 'All plates have the same number.' : 'The plates are NOT equal yet.'} React to how she did it, and ask her how many each one has.${buttons}`);
     if (!st.equal) wrongStreak += 1; else wrongStreak = 0;
     if (wrongStreak >= SETTINGS.stuckWrongTries) { session?.log.push({ t: Date.now(), type: 'stuck' }); }
   } else {
@@ -133,6 +174,7 @@ function flushMoves() {
 }
 const label = (x) => { const k = String(x || '').replace(/^group:/, ''); if (k === 'tray') return 'the tray'; if (k === 'bowl' || k === 'leftovers') return "Pip's bowl"; const g = board?.getState?.()?.groups?.find((q) => q.id === k); return `${g ? g.name : k}'s plate`; };
 function onAnswer(e) {
+  if (appButtons) appButtons = 'used';
   armIdle();
   session?.log.push({ t: Date.now(), type: 'answer', value: e.value });
   conv?.sendUserMessage(`[APP] She tapped the number ${e.value}${e.prompt ? ` for "${e.prompt}"` : ''}. Board: ${board?.describe?.() || ''}`);
@@ -239,7 +281,7 @@ export async function start({ mode = 'lesson', textOnly = false } = {}) {
     },
     onModeChange: ({ mode: m }) => { if (m === 'speaking') { lastSpokeAt = Date.now(); duck(true); } else duck(false); ui.onMode?.(m); },
     onStatusChange: ({ status }) => { if (status === 'connected') ui.onStatus?.('live'); },
-    onMessage: ({ message, source }) => { if (source === 'ai') { lastSpokeAt = Date.now(); afterGreeting(); } ui.onTranscript?.({ role: source === 'ai' ? 'pip' : 'child', text: message }); session?.log.push({ t: Date.now(), type: source === 'ai' ? 'pip' : 'child', text: String(message).slice(0, 200) }); },
+    onMessage: ({ message, source }) => { if (source === 'ai') { lastSpokeAt = Date.now(); afterGreeting(); offerNumberPad(message); } ui.onTranscript?.({ role: source === 'ai' ? 'pip' : 'child', text: message }); session?.log.push({ t: Date.now(), type: source === 'ai' ? 'pip' : 'child', text: String(message).slice(0, 200) }); },
     onUnhandledClientToolCall: (c) => log('unhandled tool', c),
     onDebug: (d) => { if (DEV && d?.type === 'client_tool_call') log('tool', d); },
   };
@@ -273,6 +315,7 @@ async function cleanup(reason) {
   duck(false);
   const s = session; const c = conv;
   conv = null;
+  appButtons = null;
   if (s) {
     const seconds = elapsed();
     const meta = { seconds, helpTaps: s.helpTaps, mode: s.mode, endedAt: Date.now(), reason };

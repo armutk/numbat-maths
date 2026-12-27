@@ -610,7 +610,7 @@ function howManyTask(level) {
       api.say('How many bags did you use?');
       const bagOpts = shuffle([bags, bags + 1, bags > 1 ? bags - 1 : bags + 2]);
       if (!leftover) {
-        askNum(api, S, stage, { answer: bags, options: bagOpts, finalSay: `${total} ${word} in bags of ${per} makes ${bags} bags.` });
+        askNum(api, S, stage, { answer: bags, options: bagOpts, finalSay: `${bags} bags.` });
         return;
       }
       askNum(api, S, stage, {
