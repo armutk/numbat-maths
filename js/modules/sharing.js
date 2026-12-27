@@ -39,16 +39,16 @@ function shareTask({ n, g, kind, tens = false }) {
     say,
     mount(stage, api) {
       stage.classList.add('sharing-stage');
-      const plates = h('div', { class: 'plates' });
+      const slots = g + (left ? 1 : 0);
+      const plates = h('div', { class: 'plates', dataset: { slots }, style: { '--slots': slots } });
       const zones = [];
       const portrait = innerHeight > innerWidth;
       const itemSize = Math.round((tens ? 96 : count > 12 ? 56 : 68) * (portrait ? 1.18 : 1));
-      const plateW = g >= 5 ? 'min(18vw, 210px)' : g === 4 ? 'min(22vw, 250px)' : g === 3 ? 'min(29vw, 300px)' : g === 2 ? 'min(42vw, 400px)' : 'min(60vw, 420px)';
       const plateH = tens ? '150px' : g >= 5 ? '130px' : g === 4 ? '150px' : '190px';
       for (let i = 0; i < g; i++) {
         const dish = h('div', { class: 'plate-dish', style: { '--item': `${tens ? 80 : Math.round(itemSize * 0.8)}px` } });
         const count = h('div', { class: 'count' }, '0');
-        const zone = h('div', { class: `plate drop ${g === 1 ? 'basket' : ''}`, style: { '--plate-w': plateW, '--plate-h': plateH } },
+        const zone = h('div', { class: `plate drop ${g === 1 ? 'basket' : ''}`, style: { '--plate-h': plateH } },
           g === 1 ? null : h('div', { class: 'friend', html: friend(i) }),
           h('div', { style: { position: 'relative', width: '100%' } }, dish, count),
         );
@@ -60,7 +60,7 @@ function shareTask({ n, g, kind, tens = false }) {
       if (left) {
         const dish = h('div', { class: 'plate-dish', style: { '--item': `${itemSize * 0.78}px` } });
         const count = h('div', { class: 'count' }, '0');
-        bowl = h('div', { class: 'plate drop basket', style: { '--plate-w': 'min(22vw, 180px)', '--plate-h': '90px' } },
+        bowl = h('div', { class: 'plate drop basket', style: { '--plate-h': '90px' } },
           h('div', { class: 'friend', html: mascot('happy', 'mascot-tiny') }),
           h('div', { style: { position: 'relative', width: '100%' } }, dish, count),
           h('div', { class: 'label' }, 'Pip\'s bowl'),
@@ -75,7 +75,7 @@ function shareTask({ n, g, kind, tens = false }) {
       const pieces = [];
       for (let i = 0; i < count; i++) {
         const el = h('div', { class: 'item', html: tens ? boxOfTen(kind) : kind.draw() });
-        if (tens) el.style.width = `${itemSize}px`, el.style.height = `${itemSize * 0.75}px`;
+        if (tens) el.classList.add('ten');
         api.draggable(el, { canDrag: () => phase === 'share', onDrop: drop });
         tray.append(el);
         pieces.push(el);
@@ -83,23 +83,25 @@ function shareTask({ n, g, kind, tens = false }) {
       stage.append(plates, tray);
 
       let phase = 'share';
+      let busy = false;
       let checkBtn = api.button('Check', onCheck);
       checkBtn.disabled = true;
 
       function countsNow() { return zones.map((z) => z.dish.children.length); }
       function refresh() {
         tray.classList.toggle('is-empty', tray.children.length === 0);
-        checkBtn.disabled = tray.children.length !== 0;
+        checkBtn.disabled = busy || tray.children.length !== 0;
         for (const z of zones) if (z.count.classList.contains('on')) z.count.textContent = String(z.dish.children.length * unit);
       }
       async function drop(el, target) {
-        if (!target) return;
+        if (!target || phase !== 'share') return;
         const dishEl = target.classList.contains('tray') ? target : target.querySelector('.plate-dish');
-        if (!dishEl || dishEl === el.parentElement) { el.style.transform = ''; return; }
+        if (!dishEl?.isConnected || dishEl === el.parentElement) { el.style.transform = ''; return; }
         api.sfx.drop();
         await flipMove(el, dishEl);
+        if (phase !== 'share') return;
         refresh();
-        if (tray.children.length === 0 && phase === 'share' && !saidCheck) { saidCheck = true; api.say('All shared out. Now tap Check.'); checkBtn.classList.add('is-glow'); }
+        if (tray.children.length === 0 && !saidCheck) { saidCheck = true; api.say('All shared out. Now tap Check.'); checkBtn.classList.add('is-glow'); }
       }
       let saidCheck = false;
 
@@ -112,7 +114,18 @@ function shareTask({ n, g, kind, tens = false }) {
       }
 
       async function onCheck() {
-        if (phase !== 'share') return;
+        if (phase !== 'share' || busy || tray.children.length) return;
+        busy = true;
+        try {
+          refresh();
+          await checkShare();
+        } finally {
+          busy = false;
+          if (phase === 'share') refresh();
+        }
+      }
+
+      async function checkShare() {
         checkBtn.classList.remove('is-glow');
         showCounts();
         const c = countsNow();
@@ -147,7 +160,9 @@ function shareTask({ n, g, kind, tens = false }) {
 
       async function hint(wrongs) {
         // after a second miss, deal them out together ("one for you, one for you") so she sees the method
-        if (wrongs < 2) return;
+        if (wrongs < 2 || phase !== 'share') return;
+        phase = 'auto';
+        checkBtn.remove();
         zones.forEach((z) => z.zone.classList.remove('is-glow'));
         await api.say('Let\'s do it together. One for you, one for you...');
         const all = pieces.slice();
@@ -161,7 +176,6 @@ function shareTask({ n, g, kind, tens = false }) {
         zones.forEach((z) => { z.count.classList.remove('is-odd'); z.count.classList.add('is-even'); });
         await wait(300);
         phase = 'explain';
-        checkBtn.remove();
         await api.say(g === 1 ? `All ${n} in one basket.` : `Now every friend has ${eachItems}${left ? `, and ${leftItems} left over` : ''}. That's the same for everyone.`, 'is-happy');
         explain();
       }
