@@ -14,7 +14,7 @@
           "items": {
             "type": "object",
             "properties": {
-              "name": { "type": "string", "description": "Short label, e.g. Arisha, Mum, Dad, Nan, Pip, Teacher" },
+              "name": { "type": "string", "description": "Short label, e.g. Alex, Mum, Dad, Nan, Pip, Teacher" },
               "role": { "type": "string", "description": "Avatar: child, mum, dad, brother, sister, nan, pop, pip, teacher, friend" }
             },
             "required": ["name", "role"]

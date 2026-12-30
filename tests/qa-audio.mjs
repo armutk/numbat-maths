@@ -34,7 +34,7 @@ const page = await ctx.newPage();
 const errs = []; page.on('pageerror', (e) => errs.push(e.message)); const misses = [];
 page.on('console', (m) => { const t = m.text(); if (/voice:miss/.test(t)) misses.push(t); else if (m.type() === 'error' && !/Failed to load resource/.test(t)) errs.push(t); });
 await page.goto(BASE);
-await page.evaluate(() => localStorage.setItem('numbat-maths.v1', JSON.stringify({ profile: { name: 'Arisha', created: Date.now(), sound: true } })));
+await page.evaluate(() => localStorage.setItem('numbat-maths.v1', JSON.stringify({ profile: { name: 'Alex', created: Date.now(), sound: true } })));
 await page.reload(); await page.waitForFunction(() => !!window.__numbat); await sleep(1500);
 const ctxState = () => page.evaluate(async () => { const a = await import(new URL('./js/audio.js', document.baseURI).href); return { ctx: a.audioContext()?.state ?? 'none', unlocked: a.isUnlocked() }; });
 const before = await ctxState();
@@ -67,28 +67,30 @@ n = await names();
 rec('drop on nothing fires reject', n.some((x) => /reject/.test(x)), n.join(','));
 // button tap sound
 await page.evaluate(() => { window.__plays.length = 0; });
-const chk = await page.locator('.actions button').first().boundingBox();
+const check = page.locator('.actions').getByRole('button', { name: 'Check', exact: true });
+const chk = await check.boundingBox();
 await page.touchscreen.tap(chk.x + 5, chk.y + 5).catch(() => {});
 // fill plates unevenly then press Check: wrong sound; then evenly: correct
 P = await pts();
 for (let i = 0; i < P.items.length; i++) { const q = await page.evaluate(() => { const it = document.querySelector('.tray .item'); if (!it) return null; const r = it.getBoundingClientRect(); const pl = document.querySelectorAll('.plate')[0].getBoundingClientRect(); return { a: { x: r.left + r.width / 2, y: r.top + r.height / 2 }, b: { x: pl.left + pl.width / 2, y: pl.top + pl.height / 2 } }; }); if (!q) break; await dragTo(q.a, q.b); }
 await page.evaluate(() => { window.__plays.length = 0; });
-await page.locator('.actions button').first().evaluate((b) => b.click()); await sleep(1500);
+await check.click(); await sleep(1500);
 n = await names();
 rec('uneven Check fires wrong', n.some((x) => /wrong/.test(x)), n.join(','));
 // move a few items so it is fair: take half from plate0 to plate1
-await sleep(2500);
+await check.click({ trial: true });
 const itemsOn = await page.evaluate(() => [...document.querySelectorAll('.plate')].map((p) => p.querySelectorAll('.item').length));
 console.log('plates', itemsOn);
 for (let k = 0; k < Math.floor(itemsOn[0] / 2); k++) { const q = await page.evaluate(() => { const p0 = document.querySelectorAll('.plate')[0], p1 = document.querySelectorAll('.plate')[1]; const it = p0.querySelector('.item'); const r = it.getBoundingClientRect(), r1 = p1.getBoundingClientRect(); return { a: { x: r.left + r.width / 2, y: r.top + r.height / 2 }, b: { x: r1.left + r1.width / 2, y: r1.top + r1.height / 2 } }; }); await dragTo(q.a, q.b); }
 await sleep(800);
 await page.evaluate(() => { window.__plays.length = 0; });
-await page.locator('.actions button').first().evaluate((b) => b.click()); await sleep(2500);
+await check.click(); await sleep(2500);
 n = await names();
 rec('fair Check fires correct/complete', n.some((x) => /correct|complete|celebrate/.test(x)), n.join(','));
 // voice: offline clips in the right order for dynamic sentences
 const man = await page.evaluate(async () => (await fetch(new URL('assets/voice/manifest.json', document.baseURI))).json());
-const sentences = ["Put the socks in pairs. Each hoop needs 2 socks.",'Put the socks in pairs. Each hoop needs 2 socks.', 'Arisha has 7 cookies. How many are left over?', 'Share 12 strawberries between 3 friends.', "Great sharing, Arisha!", '14 plus 6 makes 20.', '5, 10, 15, 20.', 'Tap check.', 'Every friend has 4 grapes.'];
+const sentences = ["Put the socks in pairs. Each hoop needs 2 socks.",'Put the socks in pairs. Each hoop needs 2 socks.', 'Alex has 7 cookies. How many are left over?', 'Share 12 strawberries between 3 friends.', "Great sharing, Alex!", '14 plus 6 makes 20.', '5, 10, 15, 20.', 'Tap check.', 'Every friend has 4 grapes.'];
+sentences.push("G'day Alex! I'm Pip. Let's do some maths together.");
 const plan = await page.evaluate(async (ss) => { const vo = await import(new URL('./js/voice.js', document.baseURI).href); return ss.map((s) => ({ s, r: vo.resolve(s, window.__man) })); }, sentences).catch(async () => { await page.evaluate((m) => { window.__man = m; }, man); return page.evaluate(async (ss) => { const vo = await import(new URL('./js/voice.js', document.baseURI).href); return ss.map((s) => ({ s, r: vo.resolve(s, window.__man) })); }, sentences); });
 for (const { s, r } of plan) console.log('  plan:', JSON.stringify(s), r.ok ? 'OK' : 'MISSING ' + r.missing.join('|'), '->', r.items.map((i) => i.key).join(' '));
 // actually play them and check order of scheduled starts equals plan order
@@ -119,3 +121,5 @@ rec('speechSynthesis.speak still never called', (await page.evaluate(() => windo
 console.log('voice:miss console lines seen:', misses.length, [...new Set(misses)].slice(0, 8).join(' || '));
 await browser.close();
 console.log(res.every(Boolean) ? 'ALL PASS' : 'SOME FAIL');
+
+if (!res.every(Boolean)) process.exitCode = 1;

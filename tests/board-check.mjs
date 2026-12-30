@@ -86,7 +86,7 @@ async function runOne(engineName, browser, orient) {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1 || document.body.scrollWidth > innerWidth + 1);
   check(!overflow, 'no horizontal overflow after the toolbar tour', ctxName);
 
-  // 2. drag: fresh share scene (button 0), drag one Tim Tam into Arisha's plate
+  // 2. drag: fresh share scene (button 0), drag one Tim Tam into Alex's plate
   await page.locator('button[data-act="0"]').evaluate((b) => b.click());
   await page.waitForFunction(() => window.board.getState().scene === 'share' && document.querySelectorAll('.board-tray .board-item').length === 12);
   await page.waitForTimeout(1100);
@@ -94,12 +94,12 @@ async function runOne(engineName, browser, orient) {
   const target = await centerOf(page, '.board-group[data-group="g0"] .plate-dish');
   await touchDrag(page, '.board-tray .board-item', target);
   const gotMove = await waitEvent(page, 'move', since);
-  check(gotMove, "'move' fired after touch drag into Arisha's plate", ctxName);
+  check(gotMove, "'move' fired after touch drag into Alex's plate", ctxName);
   const mv = await lastEvent(page, 'move');
   check(mv && mv.to === 'g0' && mv.from === 'tray' && mv.counts.groups.g0 === 1 && mv.counts.tray === 11 && mv.viaTap === false, `move payload ${JSON.stringify(mv)}`, ctxName);
   await page.waitForTimeout(600);
   const desc = await page.evaluate(() => window.board.describe());
-  check(/tray 11/.test(desc) && /Arisha 1/.test(desc), `describe() mentions new counts: "${desc}"`, ctxName);
+  check(/tray 11/.test(desc) && /Alex 1/.test(desc), `describe() mentions new counts: "${desc}"`, ctxName);
   const st = await page.evaluate(() => window.board.getState());
   check(st.tray === 11 && st.groups.find((g) => g.id === 'g0').count === 1 && st.equal === null, 'getState counts and equal=null while tray not empty', ctxName);
 

@@ -13,7 +13,7 @@ page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 const pass = (s) => console.log('PASS', s);
 
 await page.goto(BASE);
-await page.evaluate(() => localStorage.setItem('numbat-maths.v1', JSON.stringify({ profile: { name: 'Arisha', sound: false } })));
+await page.evaluate(() => localStorage.setItem('numbat-maths.v1', JSON.stringify({ profile: { name: 'Alex', sound: false } })));
 await page.reload(); await page.waitForFunction(() => !!window.__numbat);
 
 // Store transaction is idempotent: a reload/replayed callback cannot award twice.
@@ -82,7 +82,7 @@ await page.evaluate(() => {
 });
 await page.reload(); await page.waitForFunction(() => !!window.__numbat);
 const corrupt = await page.evaluate(() => ({ name: window.__numbat.store.getName(), q: window.__numbat.store.activeQuest() }));
-if (corrupt.name !== 'Arisha' || corrupt.q !== null) throw new Error('corrupt quest recovery failed: ' + JSON.stringify(corrupt));
+if (corrupt.name !== 'Alex' || corrupt.q !== null) throw new Error('corrupt quest recovery failed: ' + JSON.stringify(corrupt));
 pass('corrupt quest is dropped while profile survives');
 
 if (errors.length) throw new Error('page errors: ' + errors.join(' | '));

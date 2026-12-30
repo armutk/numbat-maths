@@ -14,7 +14,7 @@ const choices = [
 ];
 const browser = await chromium.launch();
 const page = await browser.newPage();
-await page.addInitScript(() => localStorage.setItem('numbat-maths.v1', JSON.stringify({ profile: { name: 'Arisha', sound: false }, stars: 9, skills: { 'numbers.build': { level: 2, history: [1], streak: 1, total: 3, correct: 3, firstTry: 2, lastSeen: 1, due: 9999999999999, interval: 2 } } })));
+await page.addInitScript(() => localStorage.setItem('numbat-maths.v1', JSON.stringify({ profile: { name: 'Alex', sound: false }, stars: 9, skills: { 'numbers.build': { level: 2, history: [1], streak: 1, total: 3, correct: 3, firstTry: 2, lastSeen: 1, due: 9999999999999, interval: 2 } } })));
 await page.goto(BASE); await page.waitForFunction(() => window.__numbat);
 
 const saved = await page.evaluate(({ choices, NOW, DAY }) => {

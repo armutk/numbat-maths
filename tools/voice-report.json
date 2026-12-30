@@ -3550,14 +3550,6 @@
    "peak": -2.8,
    "ok": true
   },
-  "arisha": {
-   "file": "arisha.mp3",
-   "text": "Arisha",
-   "chars": 6,
-   "dur": 0.81,
-   "peak": -5.5,
-   "ok": true
-  },
   "no": {
    "file": "no.mp3",
    "text": "no",
@@ -3568,10 +3560,10 @@
   }
  },
  "summary": {
-  "clips": 444,
-  "files": 444,
-  "bytes": 3065863,
-  "chars": 5875,
+  "clips": 443,
+  "files": 443,
+  "bytes": 3059132,
+  "chars": 5869,
   "bad": []
  }
 }

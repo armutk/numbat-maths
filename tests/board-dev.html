@@ -58,15 +58,15 @@
       out(`  describe: ${board.describe()}`);
     };
 
-    const SHARE = { kind: 'share', items: { kind: 'timtam', count: 12 }, groups: [{ id: 'g0', name: 'Arisha', role: 'child' }, { id: 'g1', name: 'Mum', role: 'mum' }, { id: 'g2', name: 'Dad', role: 'dad' }], leftovers: true };
+    const SHARE = { kind: 'share', items: { kind: 'timtam', count: 12 }, groups: [{ id: 'g0', name: 'Alex', role: 'child' }, { id: 'g1', name: 'Mum', role: 'mum' }, { id: 'g2', name: 'Dad', role: 'dad' }], leftovers: true };
     const actions = [
       ['setScene 12 Tim Tams / 3 + bowl', () => board.setScene(SHARE)],
-      ['setScene 8 cookies / 2 plates', () => board.setScene({ kind: 'share', items: { kind: 'cookie', count: 8 }, groups: [{ id: 'g0', name: 'Arisha', role: 'child' }, { id: 'g1', name: 'Nan', role: 'nan' }], leftovers: false })],
-      ['setScene 15 stars / 5 hoops', () => board.setScene({ kind: 'share', items: { kind: 'star', count: 15 }, groups: ['Arisha:child', 'Mum:mum', 'Dad:dad', 'Pop:pop', 'Ms Lee:teacher'].map((s, i) => ({ id: `g${i}`, name: s.split(':')[0], role: s.split(':')[1], kind: 'hoop' })), leftovers: true })],
+      ['setScene 8 cookies / 2 plates', () => board.setScene({ kind: 'share', items: { kind: 'cookie', count: 8 }, groups: [{ id: 'g0', name: 'Alex', role: 'child' }, { id: 'g1', name: 'Nan', role: 'nan' }], leftovers: false })],
+      ['setScene 15 stars / 5 hoops', () => board.setScene({ kind: 'share', items: { kind: 'star', count: 15 }, groups: ['Alex:child', 'Mum:mum', 'Dad:dad', 'Pop:pop', 'Ms Lee:teacher'].map((s, i) => ({ id: `g${i}`, name: s.split(':')[0], role: s.split(':')[1], kind: 'hoop' })), leftovers: true })],
       ['setScene 60 apples (tens) / 3 baskets', () => board.setScene({ kind: 'share', items: { kind: 'apple', count: 60, unit: 10 }, groups: [{ id: 'g0', name: 'Sis', role: 'sister', kind: 'basket' }, { id: 'g1', name: 'Bro', role: 'brother', kind: 'basket' }, { id: 'g2', name: 'Pip', role: 'pip', kind: 'basket' }] })],
       ['spawnItems cracker x3', () => board.spawnItems('cracker', 3)],
       ['spawnItems dinosaur x2 -> g0', () => board.spawnItems('dinosaur', 2, { toGroup: 'g0' })],
-      ['makeGroups (g0 Arisha, g1 Mum box)', () => board.makeGroups([{ id: 'g0', name: 'Arisha', role: 'child' }, { id: 'g1', name: 'Mum', role: 'mum', kind: 'box' }])],
+      ['makeGroups (g0 Alex, g1 Mum box)', () => board.makeGroups([{ id: 'g0', name: 'Alex', role: 'child' }, { id: 'g1', name: 'Mum', role: 'mum', kind: 'box' }])],
       ['removeItems 2', () => board.removeItems(2)],
       ['demonstrateMove tray -> all-groups', () => board.demonstrateMove({ from: 'tray', to: 'all-groups' })],
       ['demonstrateMove tray -> g1 x2', () => board.demonstrateMove({ from: 'tray', to: 'group:g1', count: 2 })],

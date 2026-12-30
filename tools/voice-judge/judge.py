@@ -22,7 +22,7 @@ DEAD = set()
 RUBRIC = open(f"{ROOT}/judge-prompt.md").read().split("# Voice judge prompt")[0]
 RUBRIC = RUBRIC.strip() or open(f"{ROOT}/judge-prompt.md").read()
 
-PROMPT = """You are a strict, expert audio judge for a children's maths app. The app is for a 6-year-old girl named Arisha, tutored by Pip the numbat. The target voice sounds like Khan Academy's kid tutor: a warm, playful FRIEND talking to a 6-year-old. It must NOT sound like a newsreader, a documentary narrator, or a robot.
+PROMPT = """You are a strict, expert audio judge for a children's maths app. The app is for a young learner, tutored by Pip the numbat. The target voice sounds like Khan Academy's kid tutor: a warm, playful FRIEND talking to a 6-year-old. It must NOT sound like a newsreader, a documentary narrator, or a robot.
 
 You will hear ONE short clip. The intended transcript is:
 "{text}"
@@ -35,12 +35,11 @@ Score these 5 criteria STRICTLY, 1 (terrible) to 10 (perfect). Reserve 9-10 for 
 4. consistency: even tone and pacing across the whole line, no odd jumps.
 5. artefacts: no robotic, buzzy, garbled or mispronounced artefacts (10 = completely clean).
 
-Also answer two pronunciation checks (true/false; use null when the word is not in this line):
-- arisha_ok: is "Arisha" pronounced correctly, ah-REE-shah?
+Also answer one pronunciation check (true/false; use null when the word is not in this line):
 - numbat_ok: is "numbat" pronounced correctly, NUM-bat?
 
 Output STRICT JSON only, no markdown, no commentary:
-{{"warmth": int, "friendliness": int, "clarity": int, "consistency": int, "artefacts": int, "arisha_ok": bool|null, "numbat_ok": bool|null, "notes": "max 15 words"}}"""
+{{"warmth": int, "friendliness": int, "clarity": int, "consistency": int, "artefacts": int, "numbat_ok": bool|null, "notes": "max 15 words"}}"""
 
 def quota_is_daily(resp):
     for det in resp.json().get("error", {}).get("details", []):

@@ -9,7 +9,7 @@ const ctx = await browser.newContext({ ...devices['iPad Pro 11'], serviceWorkers
 const page = await ctx.newPage();
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
-await page.addInitScript(() => localStorage.setItem('numbat-maths.v1', JSON.stringify({ profile: { name: 'Arisha', sound: false } })));
+await page.addInitScript(() => localStorage.setItem('numbat-maths.v1', JSON.stringify({ profile: { name: 'Alex', sound: false } })));
 await page.goto(BASE); await page.waitForFunction(() => window.__numbat);
 await page.getByRole('button', { name: /Story adventures/ }).click();
 for (const title of ["Pip's Picnic Adventure", 'Lost Bilby', "Pip's Bakery", 'Train Rescue']) await page.getByText(title, { exact: true }).waitFor();

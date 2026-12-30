@@ -8,7 +8,7 @@ const b = await pw[ENGINE].launch();
 const ctx = await b.newContext({ ...pw.devices['iPad Pro 11 landscape'], locale: 'en-AU', recordVideo: { dir: 'screens/video-tmp', size: { width: 1194, height: 834 } } });
 const p = await ctx.newPage();
 const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text().slice(0, 150)); });
-await p.goto(BASE); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('numbat-maths.v1', JSON.stringify({ profile: { name: 'Arisha', created: Date.now(), sound: true } })); });
+await p.goto(BASE); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('numbat-maths.v1', JSON.stringify({ profile: { name: 'Alex', created: Date.now(), sound: true } })); });
 await p.reload(); await p.waitForTimeout(900);
 await p.touchscreen.tap(600, 400); // unlock audio
 await p.evaluate(() => window.__numbat.mountTask('sharing.two', 2)); await p.waitForTimeout(1500);

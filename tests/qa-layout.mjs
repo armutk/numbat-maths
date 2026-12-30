@@ -30,7 +30,7 @@ for (const [vpName, vp] of VPS) {
   for (const [name, how] of SCREENS) {
     errs.length = 0;
     if (name === 'firstrun') { await page.evaluate(() => localStorage.clear()); await page.reload(); await sleep(900); }
-    else if (name === 'home') { await page.evaluate(() => localStorage.setItem('numbat-maths.v1', JSON.stringify({ profile: { name: 'Arisha', created: Date.now(), sound: true } }))); await page.reload(); await page.waitForFunction(() => !!window.__numbat); await sleep(1200); }
+    else if (name === 'home') { await page.evaluate(() => localStorage.setItem('numbat-maths.v1', JSON.stringify({ profile: { name: 'Alex', created: Date.now(), sound: true } }))); await page.reload(); await page.waitForFunction(() => !!window.__numbat); await sleep(1200); }
     else if (Array.isArray(how)) { await page.evaluate(([s, l]) => window.__numbat.mountTask(s, l), how); await sleep(2600); }
     else if (how === 'stickers') { await page.evaluate(() => window.__numbat.home()); await sleep(600); await page.evaluate(() => document.querySelector('.pill:nth-child(2)')?.click()); await sleep(800); }
     else if (how === 'pip-offline') { await page.evaluate(() => window.__numbat.home()); await sleep(500); await ctx.setOffline(true); await page.evaluate(() => window.__numbat.startPip('lesson')); await sleep(1500); await ctx.setOffline(false); }

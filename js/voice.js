@@ -153,7 +153,10 @@ function resolveSentence(man, c, sentence, gaps) {
     if (!m) continue;
     const items = [], missing = [];
     expand(man, c, tpl, m, items, missing, gaps);
-    if (!missing.length) return { items, missing };
+    if (!missing.length) {
+      const generic = tpl.slots.includes('name') && items.length > 0 && !items.some((item) => item.key in (man.names || {}));
+      return { items, missing, generic };
+    }
     // matched shape but a clip is missing: report it (do not fall through to a worse match)
     return { items: [], missing };
   }
@@ -173,10 +176,10 @@ export function resolve(text, manifest) {
   // never from an older combined word-clip 'exact' match
   const parts = splitSentences(text);
   const allWhole = parts.length > 1 && parts.every((s) => (manifest.sentences || {})[sentenceKey(s)]);
-  if (whole.items.length && !allWhole) return { ok: true, missing: [], stitched: whole.whole ? [] : [String(text).trim()], items: whole.items };
+  if (whole.items.length && !allWhole) return { ok: true, missing: [], stitched: whole.whole || whole.generic ? [] : [String(text).trim()], items: whole.items };
   for (const s of splitSentences(text)) {
     const r = resolveSentence(manifest, c, s, gaps);
-    if (r.items.length && !r.whole) stitched.push(s);
+    if (r.items.length && !r.whole && !r.generic) stitched.push(s);
     if (r.items.length) {
       const [head, ...rest] = r.items;
       items.push({ ...head, gap: items.length ? gaps.between_sentences : 0 }, ...rest);

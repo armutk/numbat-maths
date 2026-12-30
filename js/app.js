@@ -1,4 +1,4 @@
-// Numbat Maths — app shell. Pip the numbat is Arisha's live tutor; the screen is her whiteboard.
+// Numbat Maths — app shell. Pip the numbat is the learner's live tutor; the screen is her whiteboard.
 // Screens: first run, home, Pip (lesson or camera), practise-on-my-own quests (offline fallback), summary, stickers, grown-ups.
 import { h, svg, wait, pick, shuffle, confetti, bounce, shake, toast, holdButton, flipMove, randInt, numberChoices, popCount } from './ui.js';
 import { mascot, icons, backdrop, STICKERS, items, friend, moduleArt } from './art.js';
@@ -313,8 +313,12 @@ function home() {
     h('div', { class: 'practise-label' }, 'Practise on my own'),
     h('div', { class: 'world' }, ...islands),
   );
-  s._askPip = () => { if (!cap.blocked && online) startPip('lesson'); else { say(line); } };
-  const greeting = setTimeout(() => { if (current === s && !leaving && !document.hidden) say(line); }, 500);
+  // Names stay in the bubble. Use complete recordings that work for every learner.
+  const spoken = cap.blocked ? "Pip's having a rest now. You can still practise on your own."
+    : !online ? "No internet right now, so Pip can't chat. You can still practise on your own."
+    : "Let's do some maths together.";
+  s._askPip = () => { if (!cap.blocked && online) startPip('lesson'); else { say(spoken); } };
+  const greeting = setTimeout(() => { if (current === s && !leaving && !document.hidden) say(spoken); }, 500);
   s._leave = () => clearTimeout(greeting);
   return s;
 }
@@ -775,7 +779,11 @@ function startQuest(mod, forcedPlan, options = {}) {
           if (!stillHere()) return;
           if (step.outro) await speak(step.outro, 'is-happy');
           if (!stillHere()) return;
-          if (idx >= plan.length && step.adventureOutro) await speak(step.adventureOutro, 'is-happy');
+          if (idx >= plan.length && step.adventureOutro) {
+            // Saved plans can predate the recordings available in this release.
+            const currentStory = getAdventure(quest.adventureId || step.adventureId);
+            await speak(currentStory?.outro || step.adventureOutro, 'is-happy');
+          }
           if (!stillHere()) return;
           await wait(rec.levelUp ? 300 : 500);
           if (!stillHere()) return;

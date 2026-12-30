@@ -1,5 +1,5 @@
 // Pip, the live tutor: an ElevenLabs Conversational AI session wired to the whiteboard, the camera and memory.
-// The agent speaks and listens; it acts on the screen through client tools; the app reports what Arisha does.
+// The agent speaks and listens; it acts on the screen through client tools; the app reports what the learner does.
 import { Conversation } from './vendor/elevenlabs-client.mjs';
 import { SETTINGS } from './profile-config.js';
 import * as mem from './memory.js';
