@@ -819,3 +819,27 @@ input { font: inherit; }
   .parent .stat-row { grid-template-columns:1fr; }
   .parent .panel { padding-bottom:130px; }
 }
+
+.screen.videos-screen:not(.first-run) {
+  padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+  background: #fff8ec;
+}
+.videos-screen header {
+  flex: none; display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 24px; gap: 10px;
+}
+.videos-screen header .pill {
+  width: 192px; height: 54px; justify-content: center; font-size: 21px;
+  white-space: nowrap; padding: 0 6px;
+}
+.videos-screen header h1 { font-size: 38px; margin: 0; }
+.video-panel {
+  position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column;
+  gap: 20px; align-items: center; justify-content: center; text-align: center;
+}
+.video-panel iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+@media(max-width: 699px), (max-height: 480px) {
+  .videos-screen header { padding: 9px 12px; }
+  .videos-screen header .pill { width: 144px; height: 48px; min-height: 48px; font-size: 16px; }
+  .videos-screen header h1 { font-size: 24px; }
+}
