@@ -1,3 +1,4 @@
+import { openStudio } from './draw.js';
 import { musicMenu, openGame } from './piano.js';
 import { h, svg } from './ui.js';
 import { dot, icons, items, mascot } from './art.js';
@@ -77,7 +78,7 @@ export function workshopLink(onClick) {
       'span',
       {},
       h('b', {}, active ? 'Keep making' : 'Pip’s workshop'),
-      h('small', {}, active ? cards[active].title : 'Missions and music'),
+      h('small', {}, active ? cards[active].title : 'Make, play, draw'),
     ),
     svg(icons.play),
   );
@@ -127,7 +128,7 @@ export function workshop(home, book) {
     );
   }
   const actions = (...buttons) => h('div', { class: 'workshop-actions' }, ...buttons);
-  function page(title, back, content, label = 'Back') {
+  function page(title, back, content, label = 'Back', onHome = home) {
     release();
     release = () => {};
     const heading = h('h1', { tabindex: '-1' }, title);
@@ -137,7 +138,7 @@ export function workshop(home, book) {
         { class: 'workshop-head' },
         back ? button(label, back, false, icons.back) : null,
         heading,
-        button('Home', home, false, icons.home),
+        button('Home', onHome, false, icons.home),
       ),
       content,
     );
@@ -173,8 +174,30 @@ export function workshop(home, book) {
       page(game, () => hub(game), body, 'Workshop');
       release = openGame(game, body, screen.querySelector('.workshop-head'));
     });
-    page('Pip’s workshop', null, h('div', { class: 'music-hub' }, project, menu));
-    if (focus) menu.querySelector('[data-game="' + focus + '"]').focus({ preventScroll: true });
+    const draw = h(
+      'button',
+      {
+        class: 'draw-entry',
+        'aria-label': 'Draw with Pip',
+        onClick: () => {
+          if (left || !screen.contains(draw)) return;
+          const body = h('div', { class: 'studio' });
+          const back = () => hub('draw');
+          page('Free draw', () => studio.leave(back), body, 'Workshop', () => studio.leave(home));
+          const studio = openStudio(body, screen.querySelector('.workshop-head'));
+          release = studio.release;
+        },
+      },
+      h('span', {
+        class: 'workshop-crayons',
+        html: ['#FF8C42', '#3FB984', '#4D9EEB'].map((c) => items.crayon(c)).join(''),
+      }),
+      h('span', {}, 'Draw with Pip', h('small', {}, 'Free draw or trace a picture')),
+      svg(icons.play),
+    );
+    page('Pip’s workshop', null, h('div', { class: 'music-hub' }, project, menu, draw));
+    if (focus === 'draw') draw.focus({ preventScroll: true });
+    else if (focus) menu.querySelector('[data-game="' + focus + '"]').focus({ preventScroll: true });
   }
   function choose() {
     const options = h('div', { class: 'workshop-choices' });
