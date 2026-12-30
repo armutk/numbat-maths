@@ -414,7 +414,7 @@ export function installPressFeedback(root = document) {
   root.addEventListener('pointerdown', (e) => {
     const t = e.target instanceof Element ? e.target : null;
     const el = t?.closest(PRESS_SEL);
-    if (!el || el.closest('.item') || isDisabled(el)) return;
+    if (!el || el.closest('.item, .instrument, .music-head') || isDisabled(el)) return;
     held.set(e.pointerId, el);
     el.classList.remove('is-released');
     el.classList.add('is-pressed');
