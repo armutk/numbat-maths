@@ -2,7 +2,7 @@
 // The coordinator/parent can fill this in; the app merges it with what Pip learns on the device (js/memory.js).
 // Keep it to first names and interests only. Nothing here is secret: it ships with the public site.
 export const PROFILE_SEED = {
-  child: { name: 'Arisha', age: 6, year: 'Year 1', city: 'Melbourne' },
+  child: { name: '', age: 6, year: 'Year 1', city: 'Melbourne' },
   // People Pip can share things between. role drives the avatar: mum, dad, brother, sister, nan, pop, teacher, friend.
   family: [
     { name: 'Mum', role: 'mum' },
