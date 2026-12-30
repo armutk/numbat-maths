@@ -1,6 +1,6 @@
 // Offline-first service worker: precache the app shell, serve from cache, refresh in the background.
 // Voice clips and SFX are cached best-effort in a second pass so one missing file never blocks install.
-const VERSION = 'numbat-maths-v17';
+const VERSION = 'numbat-maths-v18';
 const SHELL = [
   './',
   './index.html',
@@ -10,7 +10,7 @@ const SHELL = [
   './js/board.js', new Request('./js/tutor.js', { cache: 'reload' }), './js/memory.js', new Request('./js/camera.js', { cache: 'reload' }),
   // Refresh the default even when the browser still has the previous profile cached.
   new Request('./js/profile-config.js', { cache: 'reload' }), './js/vendor/elevenlabs-client.mjs',
-  new Request('./js/missions.js', { cache: 'reload' }), './js/piano.js', './js/songs.js', new Request('./js/adventures.js', { cache: 'reload' }), './js/demonstrations.js',
+  new Request('./js/missions.js', { cache: 'reload' }), './js/piano.js', './js/songs.js', './js/draw.js', './js/drawing-steps.js', new Request('./js/adventures.js', { cache: 'reload' }), './js/demonstrations.js',
   './js/modules/sharing.js', './js/modules/groups.js', './js/modules/numbers.js', './js/modules/addsub.js', './js/modules/reasoning.js', './js/modules/explore.js',
   './assets/fonts/Fredoka-latin.woff2', './assets/fonts/Nunito-latin.woff2',
   './assets/icons/icon.svg', './assets/icons/icon-192.png', './assets/icons/icon-512.png', './assets/icons/icon-512-maskable.png', './assets/icons/apple-touch-icon.png',
