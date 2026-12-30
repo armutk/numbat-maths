@@ -50,7 +50,7 @@
             if (!hadController || handled) return;
             handled = true;
             // Leave active lessons, parent edits and background tabs on this shell until next launch.
-            if (!document.hidden && !document.querySelector('.pip-screen, .parent, .videos-screen')) location.reload();
+            if (!document.hidden && !document.querySelector('.pip-screen, .parent, .videos-screen, .workshop')) location.reload();
           });
           setInterval(() => reg.update().catch(() => {}), 30 * 60 * 1000);
         } catch {}

@@ -3,15 +3,27 @@ import { h } from './ui.js';
 import { SETTINGS } from './profile-config.js';
 
 let video = null, stream = null, canvas = null, wrap = null, timer = 0, lastSig = null, busy = false;
+// A permission sheet can outlive the lesson that opened it.
+let liveAttempt = 0;
 let onDescribe = () => {};
 
 export function isOpen() { return !!stream; }
 export function onAutoDescribe(fn) { onDescribe = fn; }
 
+export async function requestCamera() {
+  if (!navigator.mediaDevices?.getUserMedia) throw new Error('no_camera');
+  return navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+}
+
 export async function open(container, { auto = true } = {}) {
   if (stream) return wrap;
-  if (!navigator.mediaDevices?.getUserMedia) throw new Error('no_camera');
-  stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+  const attempt = ++liveAttempt;
+  const acquired = await requestCamera();
+  if (attempt !== liveAttempt) {
+    for (const track of acquired.getTracks()) track.stop();
+    return null;
+  }
+  stream = acquired;
   video = h('video', { class: 'cam-video', playsinline: true, autoplay: true, muted: true });
   video.setAttribute('playsinline', ''); video.muted = true; video.srcObject = stream;
   const frame = h('div', { class: 'cam-frame' }, video, h('div', { class: 'cam-corner tl' }), h('div', { class: 'cam-corner tr' }), h('div', { class: 'cam-corner bl' }), h('div', { class: 'cam-corner br' }));
@@ -20,11 +32,13 @@ export async function open(container, { auto = true } = {}) {
   wrap._status = status;
   container.append(wrap);
   try { await video.play(); } catch {}
+  if (attempt !== liveAttempt) return null;
   if (auto) startAuto();
   return wrap;
 }
 
 export function close() {
+  liveAttempt++;
   stopAuto();
   try { stream?.getTracks().forEach((t) => t.stop()); } catch {}
   stream = null; video = null;
