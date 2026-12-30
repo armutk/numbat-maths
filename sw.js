@@ -1,13 +1,15 @@
 // Offline-first service worker: precache the app shell, serve from cache, refresh in the background.
 // Voice clips and SFX are cached best-effort in a second pass so one missing file never blocks install.
-const VERSION = 'numbat-maths-v14';
+const VERSION = 'numbat-maths-v15';
 const SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './css/app.css', './css/board.css', './css/pip.css',
   './js/app.js', './js/ui.js', './js/art.js', './js/audio.js', './js/voice.js', './js/drag.js', './js/store.js', './js/parent.js',
-  './js/board.js', './js/tutor.js', './js/memory.js', './js/camera.js', './js/profile-config.js', './js/vendor/elevenlabs-client.mjs',
+  './js/board.js', './js/tutor.js', './js/memory.js', './js/camera.js',
+  // Refresh the default even when the browser still has the previous profile cached.
+  new Request('./js/profile-config.js', { cache: 'reload' }), './js/vendor/elevenlabs-client.mjs',
   './js/missions.js', './js/adventures.js', './js/demonstrations.js',
   './js/modules/sharing.js', './js/modules/groups.js', './js/modules/numbers.js', './js/modules/addsub.js', './js/modules/reasoning.js', './js/modules/explore.js',
   './assets/fonts/Fredoka-latin.woff2', './assets/fonts/Nunito-latin.woff2',
