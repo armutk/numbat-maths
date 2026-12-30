@@ -2,7 +2,7 @@
 // Screens: first run, home, Pip (lesson or camera), practise-on-my-own quests (offline fallback), summary, stickers, grown-ups.
 import { h, svg, wait, pick, shuffle, confetti, bounce, shake, toast, holdButton, flipMove, randInt, numberChoices, popCount } from './ui.js';
 import { mascot, icons, backdrop, STICKERS, items, friend, moduleArt } from './art.js';
-import { sfx, unlockAudio, setSound, preloadSfx } from './audio.js';
+import { sfx, stopEffects, unlockAudio, setSound, preloadSfx } from './audio.js';
 import { say, replay, stop as stopSpeech, unlockSpeech, onSpeechState, setMuted, preload as preloadVoice } from './voice.js';
 import { makeDraggable, makeDropTarget, clearPicked, installPressFeedback, resetAllDrags } from './drag.js';
 import * as store from './store.js';
@@ -164,6 +164,38 @@ function home() {
     : !online ? `No internet right now, so Pip can't chat. Practise on your own, ${name}!`
     : last ? `Ready for more sharing, ${name}?` : `Tap me and let's do some maths together, ${name}!`;
 
+  let leaving = false;
+  const origin = "https://watch.deencreations.com";
+  const videos = h('a', {
+    class: 'pill video-link', href: origin + '/', target: '_blank', rel: 'noopener noreferrer',
+    'aria-describedby': 'video-hint', referrerpolicy: 'no-referrer', onClick: async (event) => {
+      if (leaving || current !== s || !navigator.onLine) {
+        event.preventDefault();
+        if (!navigator.onLine) toast('Connect to the internet to watch videos.');
+        return;
+      }
+      clearTimeout(greeting);
+      stopSpeech();
+      stopEffects();
+      if (camera.isOpen() || tutor.isLive()) {
+        event.preventDefault();
+        leaving = true;
+        try {
+          camera.close();
+          await tutor.stop('left_screen');
+          toast('Tap Videos again to watch.');
+        } catch {
+          toast('Close Pip and try again.');
+        } finally {
+          leaving = false;
+        }
+        return;
+      }
+      leaving = true;
+      setTimeout(() => { leaving = false; }, 800);
+    },
+  }, svg(icons.play), 'Videos');
+
   const stars = h('div', { class: 'pill' }, svg(icons.star), String(st.stars));
   const book = h('button', { class: 'pill', onClick: () => { sfx.tap?.(); show(stickerBook()); } }, svg(icons.book), `${st.stickers.length} / ${STICKERS.length}`);
   const grown = holdButton(h('button', { class: 'btn btn-sm btn-ghost', 'aria-label': 'Grown-ups: hold to open' }, svg(icons.lock), 'Grown-ups'), () => parentGate({ show, home, say }), 1800);
@@ -193,7 +225,10 @@ function home() {
   });
 
   const s = h('div', { class: 'home pip-home', dataset: { scroll: '1' } },
-    h('div', { class: 'topbar' }, stars, book, h('div', { class: 'spacer' }), grown),
+    h('div', { class: 'topbar' }, stars, book,
+      h('div', { class: 'video-slot' }, videos),
+      h('span', { class: 'video-hint', id: 'video-hint' }, 'Videos open in your browser.'),
+      h('div', { class: 'spacer' }), grown),
     h('div', { class: 'home-hero' },
       h('button', { class: 'pip-hero-btn', 'aria-label': 'Talk to Pip', html: mascot(cap.blocked ? 'think' : 'happy', 'mascot is-idle'), onClick: () => (cap.blocked || !online ? null : startPip('lesson')) }),
       h('div', { class: 'speech-bubble' }, h('h1', {}, `G'day, ${name}!`), h('p', {}, line)),
@@ -211,7 +246,8 @@ function home() {
     h('div', { class: 'world' }, ...islands),
   );
   s._askPip = () => { if (!cap.blocked && online) startPip('lesson'); else { say(line); } };
-  setTimeout(() => { if (current === s) say(line); }, 500);
+  const greeting = setTimeout(() => { if (current === s && !leaving && !document.hidden) say(line); }, 500);
+  s._leave = () => clearTimeout(greeting);
   return s;
 }
 
