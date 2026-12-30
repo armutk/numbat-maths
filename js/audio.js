@@ -9,6 +9,7 @@ let loading = null;
 
 export const buses = { master: null, voice: null, sfx: null };
 const voiceSources = new Set();
+const effects = new Set();
 
 function wire() {
   if (ctx) return true;
@@ -81,14 +82,22 @@ export function playBuffer(buf, { bus = 'sfx', gain = 1, when = 0, rate = 1 } = 
     let out = source;
     if (gain !== 1) { const g = ctx.createGain(); g.gain.value = gain; source.connect(g); out = g; }
     out.connect(buses[bus] || buses.sfx);
-    const isVoice = bus === 'voice';
-    if (isVoice) { voiceSources.add(source); source.onended = () => voiceSources.delete(source); }
+    const playing = bus === 'voice' ? voiceSources : effects;
+    playing.add(source);
+    source.onended = () => playing.delete(source);
     source.start(ctx.currentTime + Math.max(0, when));
-    return { source, stop() { try { source.stop(); } catch {} voiceSources.delete(source); } };
+    return { source, stop() { try { source.stop(); } catch {} playing.delete(source); } };
   } catch { return { source: null, stop() {} }; }
 }
 
 export function stopAll() { for (const s of [...voiceSources]) { try { s.stop(); } catch {} } voiceSources.clear(); }
+
+export function stopEffects() {
+  for (const source of [...effects]) {
+    try { source.stop(); } catch { /* A stopped source must not interrupt the handoff. */ }
+  }
+  effects.clear();
+}
 
 export function duck(on) {
   if (!ctx) return;
