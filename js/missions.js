@@ -1,3 +1,4 @@
+import { musicMenu, openGame } from './piano.js';
 import { h, svg } from './ui.js';
 import { dot, icons, items, mascot } from './art.js';
 import { requestCamera } from './camera.js';
@@ -76,7 +77,7 @@ export function workshopLink(onClick) {
       'span',
       {},
       h('b', {}, active ? 'Keep making' : 'Pip’s workshop'),
-      h('small', {}, active ? cards[active].title : 'Pick a mission'),
+      h('small', {}, active ? cards[active].title : 'Missions and music'),
     ),
     svg(icons.play),
   );
@@ -126,7 +127,7 @@ export function workshop(home, book) {
     );
   }
   const actions = (...buttons) => h('div', { class: 'workshop-actions' }, ...buttons);
-  function page(title, back, content) {
+  function page(title, back, content, label = 'Back') {
     release();
     release = () => {};
     const heading = h('h1', { tabindex: '-1' }, title);
@@ -134,7 +135,7 @@ export function workshop(home, book) {
       h(
         'div',
         { class: 'workshop-head' },
-        back ? button('Back', back, false, icons.back) : null,
+        back ? button(label, back, false, icons.back) : null,
         heading,
         button('Home', home, false, icons.home),
       ),
@@ -146,6 +147,35 @@ export function workshop(home, book) {
   const panel = (...parts) => h('div', { class: 'workshop-panel' }, ...parts);
   const steps = () => h('ol', {}, ...card().steps.map((step) => h('li', {}, step)));
   const warning = () => visitOnly ? h('p', { role: 'alert' }, 'This mission is only here for this visit.') : null;
+  function hub(focus = '') {
+    const project = h(
+      'div',
+      { class: 'workshop-panel hub-project' },
+      art(current || 'art'),
+      h('small', {}, current ? (visitOnly ? 'This visit only' : 'Saved mission') : 'Missions'),
+      h('h2', {}, current ? cards[current].title : 'Pick a mission'),
+      current
+        ? button(
+          'Keep making',
+          () => {
+            selected = current;
+            away();
+          },
+          true,
+          icons.play,
+        )
+        : null,
+      button(current ? 'All missions' : 'Missions', choose, !current, icons.book),
+    );
+    const menu = musicMenu((game) => {
+      if (left || !screen.contains(menu)) return;
+      const body = h('div', { class: 'instrument' });
+      page(game, () => hub(game), body, 'Workshop');
+      release = openGame(game, body, screen.querySelector('.workshop-head'));
+    });
+    page('Pip’s workshop', null, h('div', { class: 'music-hub' }, project, menu));
+    if (focus) menu.querySelector('[data-game="' + focus + '"]').focus({ preventScroll: true });
+  }
   function choose() {
     const options = h('div', { class: 'workshop-choices' });
     const sheet = h('section', { class: 'workshop-sheet', 'aria-live': 'polite' });
@@ -179,7 +209,7 @@ export function workshop(home, book) {
       );
     }
     select(selected);
-    page('Pip’s workshop', null, h('div', { class: 'workshop-spread' }, options, sheet));
+    page('Missions', () => hub(), h('div', { class: 'workshop-spread' }, options, sheet), 'Workshop');
   }
   function begin() {
     if (current === selected) return away();
@@ -217,7 +247,7 @@ export function workshop(home, book) {
   function away() {
     page(
       'Keep making',
-      choose,
+      () => hub(),
       h(
         'div',
         { class: 'workshop-panel workshop-away' },
@@ -226,8 +256,9 @@ export function workshop(home, book) {
         warning() || h('p', {}, 'Your mission is saved. Come back when you’re ready.'),
         h('h3', {}, card().title),
         steps(),
-        button('I’m back', returned, true),
+        actions(button('All missions', choose), button('I’m back', returned, true)),
       ),
+      'Workshop',
     );
   }
   const skip = () => button('Finish without a photo', finish);
@@ -390,6 +421,6 @@ export function workshop(home, book) {
     release();
   };
   if (current) away();
-  else choose();
+  else hub();
   return screen;
 }
