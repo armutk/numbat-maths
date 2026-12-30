@@ -10,7 +10,7 @@ fs.mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ ...devices['iPad Pro 11'], serviceWorkers: 'block' });
 const page = await ctx.newPage();
-await page.addInitScript(() => localStorage.setItem('numbat-maths.v1', JSON.stringify({ profile: { name: 'Arisha', sound: false } })));
+await page.addInitScript(() => localStorage.setItem('numbat-maths.v1', JSON.stringify({ profile: { name: 'Alex', sound: false } })));
 await page.goto(BASE); await page.waitForFunction(() => window.__numbat);
 await page.evaluate(async () => {
   (await import('./js/voice.js')).setMuted(true);

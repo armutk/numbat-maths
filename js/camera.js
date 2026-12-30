@@ -1,4 +1,4 @@
-// Camera mode: Arisha shows Pip real things. Frames go to the Hermes proxy (Gemini vision) and are never stored.
+// Camera mode: A learner shows Pip real things. Frames go to the Hermes proxy (Gemini vision) and are never stored.
 import { h } from './ui.js';
 import { SETTINGS } from './profile-config.js';
 

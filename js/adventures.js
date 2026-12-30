@@ -4,7 +4,7 @@ export const PICNIC_ADVENTURE = {
   id: 'picnic-party',
   title: "Pip's Picnic Adventure",
   intro: 'Pip is getting ready for a picnic. Help her finish three maths jobs.',
-  outro: 'What a picnic! Brilliant maths, Arisha!',
+  outro: 'What a picnic! Great work!',
   buttonLabel: 'Start the picnic',
   resumeLabel: 'Continue the picnic',
   stages: [

@@ -19,7 +19,7 @@ const leftovers = addsub.makeTask(picnicPlan[2].skillId, picnicPlan[2].level, pi
 if (!/cookies?/.test(leftovers.say)) throw new Error('leftovers stage generated a non-food story: ' + leftovers.say);
 
 await page.goto(BASE);
-await page.evaluate(() => localStorage.setItem('numbat-maths.v1', JSON.stringify({ profile: { name: 'Arisha', sound: false } })));
+await page.evaluate(() => localStorage.setItem('numbat-maths.v1', JSON.stringify({ profile: { name: 'Alex', sound: false } })));
 await page.reload(); await page.waitForFunction(() => !!window.__numbat);
 if (!(await page.getByRole('button', { name: /Story adventures/ }).count())) throw new Error('home has no story picker');
 await page.getByRole('button', { name: /Story adventures/ }).click();

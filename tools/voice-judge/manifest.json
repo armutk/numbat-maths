@@ -30,11 +30,6 @@
      "text": "Count the tens, then count on the ones.",
      "category": "counting"
     },
-    "06": {
-     "file": "clips/edge-Ana/06.mp3",
-     "text": "Hi Arisha! It's Pip. Ready to play maths?",
-     "category": "greeting"
-    },
     "07": {
      "file": "clips/edge-Ana/07.mp3",
      "text": "Drag the blue counters to fill up the ten frame first.",
@@ -79,11 +74,6 @@
      "file": "clips/edge-Ana-pitch5/05.mp3",
      "text": "Count the tens, then count on the ones.",
      "category": "counting"
-    },
-    "06": {
-     "file": "clips/edge-Ana-pitch5/06.mp3",
-     "text": "Hi Arisha! It's Pip. Ready to play maths?",
-     "category": "greeting"
     },
     "07": {
      "file": "clips/edge-Ana-pitch5/07.mp3",
@@ -130,11 +120,6 @@
      "text": "Count the tens, then count on the ones.",
      "category": "counting"
     },
-    "06": {
-     "file": "clips/edge-Natasha-news/06.mp3",
-     "text": "Hi Arisha! It's Pip. Ready to play maths?",
-     "category": "greeting"
-    },
     "07": {
      "file": "clips/edge-Natasha-news/07.mp3",
      "text": "Drag the blue counters to fill up the ten frame first.",
@@ -179,11 +164,6 @@
      "file": "clips/gem-Aoede/05.mp3",
      "text": "Count the tens, then count on the ones.",
      "category": "counting"
-    },
-    "06": {
-     "file": "clips/gem-Aoede/06.mp3",
-     "text": "Hi Arisha! It's Pip. Ready to play maths?",
-     "category": "greeting"
     },
     "07": {
      "file": "clips/gem-Aoede/07.mp3",
@@ -260,11 +240,6 @@
      "text": "Count the tens, then count on the ones.",
      "category": "counting"
     },
-    "06": {
-     "file": "clips/gem-Leda/06.mp3",
-     "text": "Hi Arisha! It's Pip. Ready to play maths?",
-     "category": "greeting"
-    },
     "07": {
      "file": "clips/gem-Leda/07.mp3",
      "text": "Drag the blue counters to fill up the ten frame first.",
@@ -335,11 +310,6 @@
      "text": "Count the tens, then count on the ones.",
      "category": "counting"
     },
-    "06": {
-     "file": "clips/gem-Zephyr/06.mp3",
-     "text": "Hi Arisha! It's Pip. Ready to play maths?",
-     "category": "greeting"
-    },
     "07": {
      "file": "clips/gem-Zephyr/07.mp3",
      "text": "Drag the blue counters to fill up the ten frame first.",
@@ -385,11 +355,6 @@
      "text": "Count the tens, then count on the ones.",
      "category": "counting"
     },
-    "06": {
-     "file": "clips/kokoro-af_bella/06.mp3",
-     "text": "Hi Arisha! It's Pip. Ready to play maths?",
-     "category": "greeting"
-    },
     "07": {
      "file": "clips/kokoro-af_bella/07.mp3",
      "text": "Drag the blue counters to fill up the ten frame first.",
@@ -434,11 +399,6 @@
      "file": "clips/kokoro-af_heart/05.mp3",
      "text": "Count the tens, then count on the ones.",
      "category": "counting"
-    },
-    "06": {
-     "file": "clips/kokoro-af_heart/06.mp3",
-     "text": "Hi Arisha! It's Pip. Ready to play maths?",
-     "category": "greeting"
     },
     "07": {
      "file": "clips/kokoro-af_heart/07.mp3",

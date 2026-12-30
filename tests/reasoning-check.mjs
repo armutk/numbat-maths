@@ -30,8 +30,8 @@ for (const line of [picnic.title, picnic.intro, picnic.outro, ...picnic.stages.f
   assert.ok(ADVENTURE_VOICE_LINES.includes(line), `voice inventory missing: ${line}`);
 }
 
-const planA = buildAdventurePlan({ seed: 'arisha-friday' });
-const planB = buildAdventurePlan({ seed: 'arisha-friday' });
+const planA = buildAdventurePlan({ seed: 'Alex-friday' });
+const planB = buildAdventurePlan({ seed: 'Alex-friday' });
 assert.deepEqual(planA, planB);
 assert.equal(planA.length, 3);
 assert.equal(new Set(planA.map((s) => s.seed)).size, 3);

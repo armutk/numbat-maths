@@ -12,7 +12,7 @@ const ctx = await browser.newContext({ ...devices['iPad Pro 11'], serviceWorkers
 const page = await ctx.newPage();
 await page.goto(BASE);
 await page.evaluate(async () => {
-  localStorage.setItem('numbat-maths.v1', JSON.stringify({ profile: { name: 'Arisha', sound: false } }));
+  localStorage.setItem('numbat-maths.v1', JSON.stringify({ profile: { name: 'Alex', sound: false } }));
   (await import('./js/voice.js')).setMuted(true);
 });
 await page.reload(); await page.waitForFunction(() => window.__numbat);

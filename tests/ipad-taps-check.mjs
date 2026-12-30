@@ -42,7 +42,7 @@ for (const [tag, device] of [['portrait', 'iPad (gen 7)'], ['landscape', 'iPad (
 
   await page.goto(BASE + '?dev');
   await screenIs('first-run');
-  await page.fill('.name-input', 'Arisha');
+  await page.fill('.name-input', 'Alex');
   await step('first run: Let\'s go', '.first-run .btn-green', () => screenIs('home'));
   await step('home: sticker book', '.screen.is-active .topbar button.pill', () => screenIs('stickers'));
   await step('stickers: Back', '.screen.is-active .icon-btn[aria-label="Back"]', () => screenIs('home'));

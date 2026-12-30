@@ -282,9 +282,7 @@
    null
   ]
  },
- "names": {
-  "arisha": "arisha"
- },
+ "names": {},
  "slots": {
   "verb": {
    "are eaten": "are-eaten",
@@ -601,7 +599,6 @@
   "read-the-blocks": "Read the blocks",
   "before-and-after": "Before and after",
   "order-the-numbers": "Order the numbers",
-  "arisha": "Arisha",
   "no": "no"
  },
  "preload": [

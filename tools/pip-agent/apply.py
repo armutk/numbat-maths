@@ -20,7 +20,7 @@ TTS_MODEL = "eleven_v4_turbo"
 LLM = (sys.argv[sys.argv.index("--llm") + 1] if "--llm" in sys.argv else "claude-sonnet-5-5")
 GUARDRAILS = "on" in [a.split("=")[1] for a in sys.argv if a.startswith("--guardrails=")]  # default off: blocking guardrails measured +2 s per turn
 BACKUP_LLMS = ["gemini-3.8-flash", "gpt-5.4-mini"]
-AGENT_NAME = "Pip — Numbat Maths tutor (Arisha)"
+AGENT_NAME = "Pip — Numbat Maths tutor"
 ALLOWED_HOSTS = ["armutk.github.io", "127.0.0.1", "localhost"]
 MAX_SESSION_SECONDS = 900
 
@@ -104,7 +104,7 @@ def _agent_body(tool_ids, prompt):
                 "language": "en",
                 "dynamic_variables": {
                     "dynamic_variable_placeholders": {
-                        "child_name": "Arisha",
+                        "child_name": "learner",
                         "learner_context": "No profile yet. Ask her what she likes.",
                         "session_mode": "lesson",
                         "today": "today",
@@ -133,7 +133,7 @@ def _agent_body(tool_ids, prompt):
                 "agent_output_audio_format": "pcm_24000",
                 "text_normalisation_type": "system_prompt",
             },
-            "asr": {"provider": "scribe_realtime", "quality": "high", "user_input_audio_format": "pcm_16000", "keywords": ["Pip", "numbat", "Tim Tam", "Tim Tams", "fair", "leftover", "share", "each", "Arisha"]},
+            "asr": {"provider": "scribe_realtime", "quality": "high", "user_input_audio_format": "pcm_16000", "keywords": ["Pip", "numbat", "Tim Tam", "Tim Tams", "fair", "leftover", "share", "each"]},
             "turn": {
                 "turn_timeout": 14,
                 "turn_eagerness": "patient",

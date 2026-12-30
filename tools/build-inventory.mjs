@@ -71,7 +71,6 @@ const w = (n) => (n >= 0 && n < WORDS.length ? WORDS[n] : String(n));
 const tensWord = (n) => `${w(n)} ${n === 1 ? 'ten' : 'tens'}`;
 const onesWord = (n) => `${w(n)} ${n === 1 ? 'one' : 'ones'}`;
 
-const NAME = 'Arisha';                       // manifest.names: only "arisha" has a recording
 const SKILLS = Object.keys(lines.slots.skill);
 const STICKERS = ['a koala', 'a kookaburra', 'a wombat', 'a platypus', 'a echidna', 'a cockatoo',
   'a bilby', 'a kangaroo', 'a tree frog', 'a quokka', 'a emu', 'a sea turtle'];  // art.js names lower-cased
@@ -96,11 +95,10 @@ for (const e of lines.inventory) if (e.kind === 'fixed') addFixed(e.text);
 // exact one-clip lines from the manifest too (PRAISE / ENCOURAGE wording)
 for (const t of Object.keys(man.exact || {})) addFixed(t);
 // app.js lines not in the inventory file (Pip status / rest / home lines)
-addFixed(`G'day ${NAME}! I'm Pip. Let's do some maths together.`);
-addFixed(`Pip's having a rest now. You can still practise on your own, ${NAME}.`);
-addFixed(`No internet right now, so Pip can't chat. Practise on your own, ${NAME}!`);
-addFixed(`Ready for more sharing, ${NAME}?`);
-addFixed(`Tap me and let's do some maths together, ${NAME}!`);
+// Name slots use the existing generic phrase clips, never a personal recording.
+addFixed(`I'm Pip. Let's do some maths together.`);
+addFixed(`Pip's having a rest now. You can still practise on your own.`);
+addFixed(`No internet right now, so Pip can't chat. You can still practise on your own.`);
 addFixed(`Pip can't chat right now. Let's practise on our own.`);
 addFixed(`Pip is just waking up. One moment.`);
 addFixed(`Pip needs a rest. You can still practise on your own.`);
@@ -114,21 +112,14 @@ for (const title of ['Sharing Equally', 'Equal Groups', 'Numbers to 120', 'Add a
   addFixed(`Next stop: ${title}.`);
 }
 
-/* ---------------------------------------------------------------- 2. name / skill / sticker templates */
+/* ---------------------------------------------------------------- 2. skill / sticker templates */
 const T = (pattern, ...vals) => {                       // substitute {slot} tokens in a manifest pattern
   let i = 0;
   lastPattern = pattern; lastVals = vals;
   return pattern.replace(/\{[a-z0-9]+\}/g, () => String(vals[i++]));
 };
-addSentence(T("G'day {name}", NAME), `G'day ${NAME}! I'm Pip. Let's do some maths together.`);
-addSentence(T("You've done your maths for today, {name}", NAME), `You've done your maths for today, ${NAME}`);
-addSentence(T('Pick an island to start, {name}', NAME), `Pick an island to start, ${NAME}`);
-addSentence(T('Ready for some maths, {name}', NAME), `Ready for some maths, ${NAME}`);
-addSentence(T("Let's share some cookies, {name}", NAME), `Let's share some cookies, ${NAME}`);
-addSentence(T('Which island today, {name}', NAME), `Which island today, ${NAME}`);
 // app.js says: `Level up! ${skill.name} is getting easier for you.` (skill names can contain '?'/'.' which split)
 for (const sk of SKILLS) addSentence(T('{skill} is getting easier for you.', sk), `Level up! ${sk} is getting easier for you.`);
-addSentence(T("That's your maths done for today, {name}.", NAME), `That's your maths done for today, ${NAME}.`);
 for (let stars = 0; stars <= 12; stars++) for (const [one, many] of [['star', 'stars']]) { // star nounForms
   addSentence(T('You earned {n} {many}.', stars, nounOf(stars, one, many)), `You earned ${stars} ${nounOf(stars, one, many)}.`);
 }
@@ -519,7 +510,7 @@ const stats = {
   numbers: numbers.length,
   patterns: Object.keys(byPatternOut).length,
   manifestTemplates: man.templates.length,
-  manifestTemplatesNotTouched: man.templates.map((t) => t.pattern).filter((p) => !touchedPatterns.has(p)),
+  manifestTemplatesNotTouched: man.templates.map((t) => t.pattern).filter((p) => !p.includes('{name}') && !touchedPatterns.has(p)),
   supersetCheck: { compared: tasks.length, missing: missing.length, missingSample: missing.slice(0, 20) },
   generatedAt: 'deterministic (no timestamps)',
 };

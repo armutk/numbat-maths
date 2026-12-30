@@ -1,6 +1,6 @@
 # Numbat Maths · Pip
 
-Pip the numbat is Arisha's live maths tutor on the iPad. The screen is Pip's whiteboard: she builds sharing problems from Arisha's own world (Tim Tams for Mum and Dad), watches every move, asks one question at a time, and remembers what was tricky last time. Arisha can also hold real things up to the camera and share them out with Pip. After each session a short note for parents is saved (and sent to Ahmed's phone). Curriculum: Victorian Curriculum 2.0 Mathematics Level 1, this fortnight sharing equally (VC2M1N06), extension to 120.
+Pip the numbat is a child's live maths tutor on the iPad. The screen is Pip's whiteboard: she builds sharing problems from the child's own world (Tim Tams for Mum and Dad), watches every move, asks one question at a time, and remembers what was tricky last time. The child can also hold real things up to the camera and share them out with Pip. After each session a short note for parents is saved (and sent to a parent's phone). Curriculum: Victorian Curriculum 2.0 Mathematics Level 1, this fortnight sharing equally (VC2M1N06), extension to 120.
 
 Live at https://armutk.github.io/numbat-maths/ (offline-first PWA: Add to Home Screen in Safari).
 

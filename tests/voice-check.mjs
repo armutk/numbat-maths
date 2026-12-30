@@ -72,7 +72,7 @@ const fill = (pattern) => pattern.replace(/\{([a-z0-9]+)\}/g, (_, s) => {
   if ('nkabcde'.includes(s) && s.length === 1) return String(Math.floor(rnd() * 121));
   if (s === 'many' || s === 'many2') return pick(nounForms);
   if (s === 'one') return pick(Object.values(L.nouns).map(([o]) => o));
-  if (s === 'name') return pick(['Arisha', 'Sam', 'Mia']);
+  if (s === 'name') return pick(['Alex', 'Sam', 'Mia']);
   if (s === 'list') return Array.from({ length: 3 + Math.floor(rnd() * 5) }, () => 1 + Math.floor(rnd() * 120)).join(', ');
   if (s === 'tens') return pick(['ten', 'tens']);
   if (s === 'ones') return pick(['one', 'ones']);
@@ -86,7 +86,7 @@ for (const e of L.inventory) {
 }
 // real strings as the app builds them (multi-sentence, mixed slots)
 const real = [
-  "G'day Arisha! I'm Pip. Let's do some maths together.",
+  "G'day Alex! I'm Pip. Let's do some maths together.",
   'Share 12 Tim Tams between 3 friends. Give each friend the same.',
   "Share 7 cookies between 2 friends. Give each friend the same. If any are left over, put them in Pip's bowl.",
   'Put all 9 strawberries into one basket.',
@@ -96,8 +96,8 @@ const real = [
   "Every friend has 3, and 1 left over for Pip. That's fair!",
   '12 cookies shared between 3 friends is 4 each. Great sharing!',
   '7 cookies shared between 2 friends is 3 each, with 1 left over. Great sharing!',
-  "You've done your maths for today, Arisha! Play more if you like.",
-  "Done for today! That's your maths done for today, Arisha. You earned 5 stars. You found a new sticker: a koala!",
+  "You've done your maths for today, Alex! Play more if you like.",
+  "Done for today! That's your maths done for today, Alex. You earned 5 stars. You found a new sticker: a koala!",
   'Perfect! You earned 1 star. Every one first go! You found a new sticker: a echidna!',
   'Great work! You earned 3 stars. And you moved up a level!',
   'Level up! Sharing between 3, 4 or 5 is getting easier for you.',
@@ -159,7 +159,7 @@ if (process.argv.includes('--samples')) {
   fs.mkdirSync(dir, { recursive: true });
   const out = [];
   const one = (name, text) => { const f = path.join(dir, name); const r = compose(text, f); out.push(f); console.log(`sample ${name}: "${text}" -> ${r.clips} clips, ${r.seconds.toFixed(2)} s`); };
-  one('1-greeting.mp3', "G'day Arisha! I'm Pip. Let's do some maths together.");
+  one('1-greeting.mp3', "G'day Alex! I'm Pip. Let's do some maths together.");
   one('2-share-12-tim-tams-between-3-friends.mp3', 'Share 12 Tim Tams between 3 friends. Give each friend the same.');
   one('3-praise-spot-on.mp3', 'Spot on!');
   one('4-encouragement.mp3', "Nearly! Let's look again.");

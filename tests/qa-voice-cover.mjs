@@ -15,8 +15,12 @@ await page.goto(BASE, { waitUntil: 'load' });
 await page.waitForFunction(() => window.__numbat, null, { timeout: 15000 });
 const lines = JSON.parse(fs.readFileSync(new URL('../tools/voice-lines.json', import.meta.url), 'utf8'));
 const inv = lines.inventory.filter((e) => e.kind === 'fixed').map((e) => e.text);
-// name templates: speak them with the learner's name
-for (const e of lines.inventory) if (e.kind === 'template' && /^[^{]*\{name\}[^{]*$/.test(e.text)) inv.push(e.text.replace('{name}', 'Arisha'));
+// Only these samples use an unrecorded slot. Every other word must be spoken.
+const generic = new Map();
+for (const e of lines.inventory) if (e.kind === 'template' && /^[^{]*\{name\}[^{]*$/.test(e.text)) {
+  const sample = e.text.replace('{name}', 'Alex');
+  inv.push(sample); generic.set(sample, e.text.replace('{name}', ''));
+}
 const out = await page.evaluate(async ({ inv, SAMPLES }) => {
   const vo = await import(new URL('./js/voice.js', document.baseURI).href);
   const man = await (await fetch(new URL('assets/voice/manifest.json', document.baseURI))).json();
@@ -42,6 +46,10 @@ const same = (a, b) => { const x = words(a), y = words(b); return x.length === y
 const truncated = [], unresolved = []; let wholeN = 0;
 for (const r of out) {
   if (!r.ok) { unresolved.push(r); continue; }
+  if (generic.has(r.s)) {
+    if (r.whole || !same(generic.get(r.s), r.spoken)) truncated.push(r);
+    continue;
+  }
   if (r.whole) { wholeN++; continue; }   // one recording of the whole sentence: nothing to stitch
   if (!same(r.s, r.spoken)) truncated.push(r);
 }

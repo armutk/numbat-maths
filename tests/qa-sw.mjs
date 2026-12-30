@@ -40,7 +40,7 @@ const nShell = (sw.match(/'\.\/[^']+'/g) || []).length;
   const txt = await page.evaluate(() => ({ title: document.title, text: document.body.innerText.slice(0, 120), screens: document.querySelectorAll('.screen').length }));
   rec('offline reload renders app (fresh install)', txt.screens > 0 && /Pip|name|Practise/i.test(txt.text), JSON.stringify(txt));
   // offline: mount a task, check voice clips fetch from cache and play
-  await page.evaluate(() => localStorage.setItem('numbat-maths.v1', JSON.stringify({ profile: { name: 'Arisha', created: Date.now(), sound: true } })));
+  await page.evaluate(() => localStorage.setItem('numbat-maths.v1', JSON.stringify({ profile: { name: 'Alex', created: Date.now(), sound: true } })));
   await page.reload(); await page.waitForTimeout(1200);
   const off = await page.evaluate(async () => {
     const u = (p) => new URL(p, document.baseURI).href;
@@ -70,7 +70,7 @@ for (const [label, dir] of [['d5e3179 (previous deploy)', process.env.OLD_DIR_A]
   await page.reload(); await page.waitForTimeout(2000);
   const before = await swInfo(page);
   console.log(label, 'old state', JSON.stringify(before.counts));
-  await page.evaluate(() => localStorage.setItem('numbat-maths.v1', JSON.stringify({ profile: { name: 'Arisha', created: Date.now(), sound: true } })));
+  await page.evaluate(() => localStorage.setItem('numbat-maths.v1', JSON.stringify({ profile: { name: 'Alex', created: Date.now(), sound: true } })));
   // now the iPad "goes online to the new build": stop serving old
   serveOld = false;
   await page.reload(); await page.waitForTimeout(500);

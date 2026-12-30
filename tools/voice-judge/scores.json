@@ -6,7 +6,6 @@
    "clarity": 8,
    "consistency": 8,
    "artefacts": 6,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Clear and upbeat child-like voice, but noticeably synthetic and slightly robotic in rhythm."
   },
@@ -16,7 +15,6 @@
    "clarity": 10,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Warm, natural, kid-friendly delivery with great clarity and no noticeable artefacts."
   },
@@ -26,7 +24,6 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 8,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Upbeat and friendly delivery, slightly high-pitched synthetic tone."
   },
@@ -36,7 +33,6 @@
    "clarity": 9,
    "consistency": 8,
    "artefacts": 9,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Clear and upbeat delivery, though slightly synthetic."
   },
@@ -46,7 +42,6 @@
    "clarity": 9,
    "consistency": 8,
    "artefacts": 9,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Bright child voice with clear pacing and friendly, engaging tone."
   },
@@ -56,7 +51,6 @@
    "clarity": 9,
    "consistency": 8,
    "artefacts": 9,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Playful, bright, and clear voice well-suited for a child user."
   },
@@ -66,7 +60,6 @@
    "clarity": 8,
    "consistency": 8,
    "artefacts": 8,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Bright, clear child-like voice with a friendly tone and good pacing."
   },
@@ -76,19 +69,8 @@
    "clarity": 8,
    "consistency": 8,
    "artefacts": 7,
-   "arisha_ok": null,
    "numbat_ok": true,
    "notes": "Warm and playful child-like voice with clear pronunciation, though slightly synthetic."
-  },
-  "06": {
-   "warmth": 5,
-   "friendliness": 5,
-   "clarity": 7,
-   "consistency": 5,
-   "artefacts": 7,
-   "arisha_ok": true,
-   "numbat_ok": null,
-   "notes": "Sounds very synthetic and choppy with unnatural pauses between phrases."
   }
  },
  "edge-Ana-pitch5": {
@@ -98,7 +80,6 @@
    "clarity": 9,
    "consistency": 8,
    "artefacts": 8,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Clear, cheerful child-like voice with good pacing and clean audio quality."
   },
@@ -108,7 +89,6 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 9,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Very natural, warm, and playful kid voice with clear pacing and no artefacts."
   },
@@ -118,7 +98,6 @@
    "clarity": 9,
    "consistency": 8,
    "artefacts": 9,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Clear, encouraging, and friendly delivery, though slightly synthetic."
   },
@@ -128,7 +107,6 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 8,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Bright, enthusiastic, and clear delivery; slightly synthetic cadence but very warm."
   },
@@ -138,19 +116,8 @@
    "clarity": 8,
    "consistency": 8,
    "artefacts": 8,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Clear and upbeat child voice, though distinctly synthetic in rhythm and cadence."
-  },
-  "06": {
-   "warmth": 6,
-   "friendliness": 6,
-   "clarity": 7,
-   "consistency": 5,
-   "artefacts": 6,
-   "arisha_ok": true,
-   "numbat_ok": null,
-   "notes": "Childlike tone, but robotic cadence and choppy pauses make it sound synthetic."
   },
   "08": {
    "warmth": 6,
@@ -158,7 +125,6 @@
    "clarity": 8,
    "consistency": 7,
    "artefacts": 8,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Clear and friendly, but slightly synthetic and stilted in cadence."
   },
@@ -168,7 +134,6 @@
    "clarity": 8,
    "consistency": 8,
    "artefacts": 8,
-   "arisha_ok": null,
    "numbat_ok": true,
    "notes": "Clear and child-friendly delivery, but sounds distinctly synthetic rather than natural."
   },
@@ -178,7 +143,6 @@
    "clarity": 9,
    "consistency": 8,
    "artefacts": 8,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Bright, cheerful, and clear kid-friendly delivery with clean audio quality."
   }
@@ -190,7 +154,6 @@
    "clarity": 8,
    "consistency": 8,
    "artefacts": 9,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Clear and articulate, but sounds somewhat synthetic and instructional rather than warm and friendly."
   },
@@ -200,7 +163,6 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 9,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Clear and easy to understand, but sounds slightly synthetic and formal."
   },
@@ -210,7 +172,6 @@
    "clarity": 10,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Warm, encouraging, and highly natural delivery suitable for a young child."
   },
@@ -220,7 +181,6 @@
    "clarity": 7,
    "consistency": 7,
    "artefacts": 7,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Clear, cheerful delivery with a slightly synthetic inflection."
   },
@@ -230,7 +190,6 @@
    "clarity": 9,
    "consistency": 8,
    "artefacts": 9,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Clear and clean delivery, but sounds like a standard synthetic assistant, not a buddy."
   },
@@ -240,19 +199,8 @@
    "clarity": 8,
    "consistency": 8,
    "artefacts": 9,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Slightly too formal, but warm and clear for a child."
-  },
-  "06": {
-   "warmth": 8,
-   "friendliness": 8,
-   "clarity": 9,
-   "consistency": 9,
-   "artefacts": 9,
-   "arisha_ok": true,
-   "numbat_ok": null,
-   "notes": "Warm and friendly, well-paced for a 6-year-old."
   },
   "07": {
    "warmth": 8,
@@ -260,7 +208,6 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 9,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Warm, clear, and friendly tone suitable for a child."
   },
@@ -270,7 +217,6 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": true,
    "notes": "Warm and clear, perfect for a young child."
   }
@@ -282,7 +228,6 @@
    "clarity": 8,
    "consistency": 7,
    "artefacts": 9,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Clear and pleasant, but sounds more like a teacher than a playful buddy."
   },
@@ -292,7 +237,6 @@
    "clarity": 9,
    "consistency": 8,
    "artefacts": 9,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Clear and warm, slightly theatrical delivery but well suited for a young child."
   },
@@ -302,7 +246,6 @@
    "clarity": 7,
    "consistency": 7,
    "artefacts": 7,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Encouraging and cheerful single-word delivery with good clarity."
   },
@@ -312,7 +255,6 @@
    "clarity": 7,
    "consistency": 6,
    "artefacts": 7,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Enthusiastic and clear kid-friendly praise with clean audio quality."
   },
@@ -322,7 +264,6 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Warm, cheerful, clean delivery with great pacing for a child."
   },
@@ -332,7 +273,6 @@
    "clarity": 7,
    "consistency": 7,
    "artefacts": 7,
-   "arisha_ok": null,
    "numbat_ok": true,
    "notes": "Clear, upbeat reading, though leans slightly theatrical rather than natural peer buddy."
   },
@@ -342,19 +282,8 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Warm, clear, and friendly tone suitable for a young child."
-  },
-  "06": {
-   "warmth": 9,
-   "friendliness": 9,
-   "clarity": 10,
-   "consistency": 10,
-   "artefacts": 10,
-   "arisha_ok": true,
-   "numbat_ok": null,
-   "notes": "Warm, friendly, and very natural delivery."
   },
   "08": {
    "warmth": 8,
@@ -362,7 +291,6 @@
    "clarity": 10,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Warm and clear delivery, great for a child."
   }
@@ -374,7 +302,6 @@
    "clarity": 8,
    "consistency": 8,
    "artefacts": 9,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Slightly too formal, but clear and friendly enough for a 6-year-old."
   },
@@ -384,7 +311,6 @@
    "clarity": 8,
    "consistency": 8,
    "artefacts": 9,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Slightly too formal, but clear and friendly enough for a 6-year-old."
   },
@@ -394,7 +320,6 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Warm and friendly delivery, very clear and well-paced for a child."
   },
@@ -404,7 +329,6 @@
    "clarity": 10,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Warm, clear, and friendly tone perfectly suited for a child."
   },
@@ -414,7 +338,6 @@
    "clarity": 10,
    "consistency": 10,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Warm, encouraging, and clear delivery perfectly suited for a child."
   }
@@ -426,7 +349,6 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Very natural, friendly, and clear. Slightly less warm than perfect."
   },
@@ -436,7 +358,6 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Warm, friendly, and clear. Good pacing. No artefacts detected."
   },
@@ -446,7 +367,6 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Warm, friendly, and clear delivery. Sounds like a peer."
   },
@@ -456,7 +376,6 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Warm, friendly, clear, and consistent. Sounds like a natural, encouraging friend."
   },
@@ -466,19 +385,8 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Warm and friendly, clear and consistent. Sounds like a helpful friend."
-  },
-  "06": {
-   "warmth": 8,
-   "friendliness": 8,
-   "clarity": 9,
-   "consistency": 9,
-   "artefacts": 10,
-   "arisha_ok": true,
-   "numbat_ok": null,
-   "notes": "Very natural, warm, and friendly. Clear pronunciation and consistent pacing."
   },
   "07": {
    "warmth": 8,
@@ -486,7 +394,6 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Very natural, friendly, and clear. Good pacing for a child."
   },
@@ -496,7 +403,6 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Warm, friendly, clear and consistent. Sounds like a natural, encouraging friend."
   },
@@ -506,7 +412,6 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": true,
    "numbat_ok": true,
    "notes": "Very natural and friendly. Slight Australian lilt is charming."
   }
@@ -518,7 +423,6 @@
    "clarity": 8,
    "consistency": 8,
    "artefacts": 9,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Slightly formal, but warm and clear. Good pacing for a child."
   },
@@ -528,7 +432,6 @@
    "clarity": 8,
    "consistency": 9,
    "artefacts": 9,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Slightly too fast, but otherwise good."
   },
@@ -538,7 +441,6 @@
    "clarity": 8,
    "consistency": 8,
    "artefacts": 9,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Slightly too formal, but clear and friendly enough for a 6-year-old."
   },
@@ -548,7 +450,6 @@
    "clarity": 8,
    "consistency": 8,
    "artefacts": 9,
-   "arisha_ok": null,
    "numbat_ok": true,
    "notes": "Slightly too formal, but warm and clear. Good pacing."
   }
@@ -560,7 +461,6 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Very natural, friendly, and clear. Good pacing for a child."
   },
@@ -570,7 +470,6 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Very natural, friendly, and clear. Slightly less warm than perfect."
   },
@@ -580,7 +479,6 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Warm, friendly, and clear delivery. Good pacing for a child."
   },
@@ -590,7 +488,6 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Warm, friendly, clear, and consistent. Sounds like a natural, encouraging friend."
   },
@@ -600,19 +497,8 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Warm and friendly tone, clear pacing for a child."
-  },
-  "06": {
-   "warmth": 8,
-   "friendliness": 9,
-   "clarity": 9,
-   "consistency": 8,
-   "artefacts": 9,
-   "arisha_ok": true,
-   "numbat_ok": null,
-   "notes": "Warm, friendly, and natural delivery suitable for a child."
   },
   "07": {
    "warmth": 8,
@@ -620,7 +506,6 @@
    "clarity": 10,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Warm, clear, and friendly delivery suitable for a child."
   },
@@ -630,7 +515,6 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Clear, friendly, and warm delivery suitable for a child."
   },
@@ -640,7 +524,6 @@
    "clarity": 8,
    "consistency": 8,
    "artefacts": 9,
-   "arisha_ok": null,
    "numbat_ok": true,
    "notes": "Clear, friendly, natural pacing suitable for a child."
   }
@@ -652,7 +535,6 @@
    "clarity": 10,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Clear, friendly, and well-paced for a child."
   },
@@ -662,7 +544,6 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Warm and friendly delivery, very clear and well-paced for a child."
   },
@@ -672,7 +553,6 @@
    "clarity": 10,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Warm and encouraging, perfectly suited for a young child."
   },
@@ -682,7 +562,6 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Warm and friendly tone, clear pronunciation, perfectly clean audio."
   },
@@ -692,19 +571,8 @@
    "clarity": 8,
    "consistency": 7,
    "artefacts": 9,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Clear and clean, but slightly robotic and teacher-like."
-  },
-  "06": {
-   "warmth": 8,
-   "friendliness": 8,
-   "clarity": 9,
-   "consistency": 9,
-   "artefacts": 9,
-   "arisha_ok": true,
-   "numbat_ok": null,
-   "notes": "Warm, friendly delivery well-suited for a 6-year-old."
   },
   "07": {
    "warmth": 8,
@@ -712,7 +580,6 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 9,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Warm and clear, perfect pacing for a six year old."
   },
@@ -722,7 +589,6 @@
    "clarity": 8,
    "consistency": 8,
    "artefacts": 9,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Clear and warm delivery, suitable for a child."
   },
@@ -732,7 +598,6 @@
    "clarity": 8,
    "consistency": 7,
    "artefacts": 9,
-   "arisha_ok": null,
    "numbat_ok": true,
    "notes": "Clear and clean, but sounds a bit too much like a standard narrator."
   }
@@ -744,7 +609,6 @@
    "clarity": 10,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Clear, warm, and friendly delivery suitable for a child."
   },
@@ -754,7 +618,6 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 9,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Warm and clear, delivered with a friendly, natural tone suited for a child."
   },
@@ -764,7 +627,6 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Warm and encouraging, fits the persona well."
   },
@@ -774,7 +636,6 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Warm, clear, and friendly delivery suitable for a child."
   },
@@ -784,19 +645,8 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 9,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Warm, friendly, clear delivery suitable for a child."
-  },
-  "06": {
-   "warmth": 8,
-   "friendliness": 8,
-   "clarity": 9,
-   "consistency": 9,
-   "artefacts": 10,
-   "arisha_ok": true,
-   "numbat_ok": null,
-   "notes": "Warm and friendly, well-paced for a child."
   },
   "07": {
    "warmth": 8,
@@ -804,7 +654,6 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Warm and friendly tone, clear pronunciation, perfectly clean audio."
   },
@@ -814,7 +663,6 @@
    "clarity": 10,
    "consistency": 9,
    "artefacts": 10,
-   "arisha_ok": null,
    "numbat_ok": null,
    "notes": "Warm and clear delivery suitable for a child."
   },
@@ -824,7 +672,6 @@
    "clarity": 9,
    "consistency": 9,
    "artefacts": 9,
-   "arisha_ok": null,
    "numbat_ok": true,
    "notes": "Warm, friendly, clear delivery with correct numbat pronunciation."
   }

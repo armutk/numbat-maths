@@ -1,5 +1,7 @@
 # WINNER: gem-Leda
 
+Historical results before redaction on 30 December 2026. The public samples and score table omit the personal greeting and its pronunciation metric.
+
 Gemini TTS prebuilt voice **Leda** (rendered via `gemini-3.8-flash-lite-tts` with the
 shared style prompt) is the bake-off winner.
 
@@ -14,7 +16,7 @@ shared style prompt) is the bake-off winner.
 | artefacts (10 = clean) | 10.0 |
 | **GRAND** | **8.80** |
 
-Name pronunciation: "Arisha" 2/2 correct (ah-REE-shah), "numbat" 1/1 correct (NUM-bat).
+Pronunciation: "numbat" 1/1 correct (NUM-bat).
 
 ## Why
 
@@ -22,7 +24,7 @@ Leda scored highest overall and tied for the top warmth/friendliness pair (8.0/8
 while producing the cleanest audio of any candidate (10.0 artefacts, i.e. no robotic
 or buzzy artefacts across all nine lines), and it pronounced both probe names
 correctly. The judge's per-line notes described it as bright, warm and buddy-like
-rather than announcer-like, which is the Khan-Academy-kid-tutor bar Ahmed set.
+rather than announcer-like, which is the Khan-Academy-kid-tutor bar a parent set.
 Runner-up kokoro-af_heart is statistically tied (8.78) and is completely free/local —
 a strong fallback if API cost or offline playback matters more than the last 0.02.
 
@@ -37,7 +39,7 @@ a strong fallback if API cost or offline playback matters more than the last 0.0
   gemini-flash-latest, gemini-2.5-flash-lite, gemini-3.5-flash-lite,
   gemini-3.1-flash-lite) because each free-tier judge model caps at 20 requests/day.
   All clips were scored with the identical prompt and temperature 0.
-- Re-verify the winner with a human ear (Arisha) before baking it into the app.
+- Re-verify the winner with a human ear before baking it into the app.
 
 ## Addendum (2026-10-11): full-set render decision — kokoro-af_heart
 
@@ -68,4 +70,4 @@ unlimited, so the whole set — including the ~6k counting-practice sentences �
 renders in one consistent voice at zero cost. af_heart renders with
 kokoro-v1.0.onnx (Work/voice-bakeoff/models/), voice=af_heart, speed=1.0 (default),
 lang=en-us; digit texts verified to phonemize as number words ("10"→tˈɛn,
-"120"→"one hundred twenty", "Arisha"→ah-REE-shah).
+"120"→"one hundred twenty").

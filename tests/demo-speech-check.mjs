@@ -6,7 +6,7 @@ const { chromium } = require(PW);
 const BASE = process.argv[2] || 'http://127.0.0.1:8125/?dev';
 const browser = await chromium.launch();
 const page = await browser.newPage();
-await page.addInitScript(() => localStorage.setItem('numbat-maths.v1', JSON.stringify({ profile: { name: 'Arisha', sound: false } })));
+await page.addInitScript(() => localStorage.setItem('numbat-maths.v1', JSON.stringify({ profile: { name: 'Alex', sound: false } })));
 await page.goto(BASE); await page.waitForFunction(() => window.__numbat);
 await page.evaluate(async () => {
   (await import('./js/voice.js')).setMuted(true);
