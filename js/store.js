@@ -236,3 +236,43 @@ export function timeTotals() {
 /** Daily goal: 2 quests. */
 export const DAILY_QUESTS = 2;
 export function dailyDone() { return day().quests >= DAILY_QUESTS; }
+
+// Keep creative awards out of the maths planner and its sticker pool.
+const MISSION_KEY = 'numbat.missions.v1';
+export const missionIds = ['art', 'build', 'find', 'beat'];
+
+export function readMissions() {
+  try {
+    const raw = localStorage.getItem(MISSION_KEY);
+    if (raw === null) return { active: null, earned: [] };
+    if (raw.length > 256) return null;
+    const value = JSON.parse(raw);
+    if (!value || Object.keys(value).length !== 2) return null;
+    const { active, earned } = value;
+    if (active !== null && !missionIds.includes(active)) return null;
+    if (!Array.isArray(earned) || !earned.every(id => missionIds.includes(id)) ||
+        new Set(earned).size !== earned.length) return null;
+    return { active, earned };
+  } catch { return null; }
+}
+
+export function writeMission(id, action, expected) {
+  const saved = readMissions();
+  if (!saved || !missionIds.includes(id)) return 'failed';
+  // A visit-only finish after a failed read must preserve any other saved card.
+  if (expected !== undefined && saved.active !== expected) return 'stale';
+  if (action === 'start' && expected !== undefined) saved.active = id;
+  else if (action === 'finish') {
+    if (saved.active === id) saved.active = null;
+    if (!saved.earned.includes(id)) saved.earned.push(id);
+  } else return 'failed';
+  try {
+    localStorage.setItem(MISSION_KEY, JSON.stringify(saved));
+    return 'saved';
+  } catch { return 'failed'; }
+}
+
+export function clearMissions() {
+  try { localStorage.removeItem(MISSION_KEY); return true; }
+  catch { return false; }
+}

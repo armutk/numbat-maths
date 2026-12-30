@@ -11,6 +11,7 @@ import { SETTINGS } from './profile-config.js';
 import { parentGate } from './parent.js';
 import createBoard from './board.js';
 import * as tutor from './tutor.js';
+import { workshop, workshopLink, missionBadges } from './missions.js';
 import * as camera from './camera.js';
 import sharing from './modules/sharing.js';
 import groups from './modules/groups.js';
@@ -125,7 +126,7 @@ function makeAskPip() {
 function updateAskPip() {
   if (!askPipBtn) return;
   askPipBtn.classList.toggle('is-live', tutor.isLive());
-  askPipBtn.hidden = !!(current && current.matches('.first-run, .videos-screen'));
+  askPipBtn.hidden = !!(current && current.matches('.first-run, .videos-screen, .workshop'));
 }
 
 /* ---------- first run ---------- */
@@ -268,6 +269,29 @@ function home() {
     return el;
   });
 
+  const create = workshopLink(async () => {
+    if (leaving || current !== s) return;
+    leaving = true;
+    clearTimeout(greeting);
+    stopSpeech();
+    stopEffects();
+    try {
+      camera.close();
+      if (tutor.isLive()) await tutor.stop('left_screen');
+    } catch {
+      toast('Close Pip and try again.');
+      return;
+    } finally { leaving = false; }
+    if (current !== s) return;
+    if (camera.isOpen() || tutor.isLive()) { toast('Close Pip and try again.'); return; }
+    const scroll = s.scrollTop;
+    const back = () => {
+      const next = show(home());
+      next.scrollTop = scroll;
+      next.querySelector('.workshop-link').focus({ preventScroll: true });
+    };
+    show(workshop(back, () => show(stickerBook(back))));
+  });
   const s = h('div', { class: 'home pip-home', dataset: { scroll: '1' } },
     h('div', { class: 'topbar' }, stars, book,
       h('div', { class: 'video-slot' }, videos),
@@ -275,7 +299,7 @@ function home() {
       h('div', { class: 'spacer' }), grown),
     h('div', { class: 'home-hero' },
       h('button', { class: 'pip-hero-btn', 'aria-label': 'Talk to Pip', html: mascot(cap.blocked ? 'think' : 'happy', 'mascot is-idle'), onClick: () => (cap.blocked || !online ? null : startPip('lesson')) }),
-      h('div', { class: 'speech-bubble' }, h('h1', {}, `G'day, ${name}!`), h('p', {}, line)),
+      h('div', { class: 'speech-bubble' }, h('h1', {}, `G'day, ${name}!`), h('p', {}, line)), create,
     ),
     h('div', { class: 'pip-ctas' }, talk, cam),
     savedQuest ? h('div', { class: 'resume-card' },
@@ -420,7 +444,7 @@ function pipScreen(mode) {
   async function openCamera() {
     camHost.hidden = false; boardHost.hidden = true;
     try {
-      await camera.open(camHost, { auto: true });
+      if (!await camera.open(camHost, { auto: true })) return;
       const view = camHost.querySelector('.cam'); if (view) camHost.prepend(view); // keep actions under the view
       camera.onAutoDescribe((r) => tutor.event('camera-seen', r));
       tutor.event('camera-opened');
@@ -896,19 +920,21 @@ function summary(r, helpTaps = 0) {
 }
 
 /* ---------- sticker book ---------- */
-function stickerBook() {
+function stickerBook(back = () => show(home())) {
   const st = store.getState();
-  const grid = h('div', { class: 'sticker-grid', dataset: { scroll: '1' } }, ...STICKERS.map((s) => {
+  const grid = h('div', { class: 'sticker-grid' }, ...STICKERS.map((s) => {
     const got = st.stickers.includes(s.id);
     return h('div', { class: `sticker ${got ? '' : 'is-locked'}`, html: s.svg + `<span>${got ? s.name : '?'}</span>` });
   }));
   const s = h('div', { class: 'stickers' },
     h('div', { class: 'topbar' },
-      h('button', { class: 'icon-btn', 'aria-label': 'Back', onClick: () => { sfx.tap?.(); show(home()); } }, svg(icons.back)),
+      h('button', { class: 'icon-btn', 'aria-label': 'Back', onClick: () => { sfx.tap?.(); back(); } }, svg(icons.back)),
       h('div', { class: 'pill' }, svg(icons.book), 'My stickers'),
       h('div', { class: 'spacer' }),
     ),
-    grid,
+    h('div', { class: 'book-pages', dataset: { scroll: '1' } },
+      missionBadges(),
+      h('section', {}, h('h2', {}, 'Maths stickers ', st.stickers.length, ' of ', STICKERS.length), grid)),
   );
   const n = st.stickers.length;
   const line = n ? `You have ${n} ${n === 1 ? 'sticker' : 'stickers'}. Finish your maths each day to find more.` : 'Finish your maths for the day to find your first sticker.';

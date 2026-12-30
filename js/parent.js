@@ -122,7 +122,10 @@ export async function parentView({ show, home }) {
 
   const soundToggle = h('button', { class: 'btn btn-sm btn-ghost', onClick: (e) => { const p = store.getState().profile; p.sound = !p.sound; store.save(); setSound(p.sound); e.currentTarget.textContent = p.sound ? 'Sounds: on' : 'Sounds: off'; } }, st.profile.sound === false ? 'Sounds: off' : 'Sounds: on');
   const nameBtn = h('button', { class: 'btn btn-sm btn-ghost', onClick: () => { const n = prompt('Child\'s first name', store.getName()); if (n && n.trim()) { store.setName(n); toast('Name updated'); } } }, 'Change name');
-  const resetBtn = h('button', { class: 'btn btn-sm btn-ghost', onClick: () => { if (confirm('Erase all progress on this iPad? This cannot be undone.')) { store.reset(); show(home()); location.reload(); } } }, 'Erase progress');
+  const resetBtn = h('button', { class: 'btn btn-sm btn-ghost', onClick: () => { if (confirm('Erase all progress on this iPad? This cannot be undone.')) {
+    if (!store.clearMissions()) { toast('Could not clear mission badges. Progress kept.'); return; }
+    store.reset(); show(home()); location.reload();
+  } } }, 'Erase progress');
 
   const s = h('div', { class: 'parent' },
     h('div', { class: 'topbar' },
