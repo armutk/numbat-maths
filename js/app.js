@@ -125,7 +125,7 @@ function makeAskPip() {
 function updateAskPip() {
   if (!askPipBtn) return;
   askPipBtn.classList.toggle('is-live', tutor.isLive());
-  askPipBtn.hidden = !!(current && current.classList.contains('first-run'));
+  askPipBtn.hidden = !!(current && current.matches('.first-run, .videos-screen'));
 }
 
 /* ---------- first run ---------- */
@@ -153,6 +153,60 @@ function firstRun() {
 }
 
 /* ---------- home ---------- */
+function showVideos() {
+  const origin = 'https://watch.deencreations.com';
+  let frame, timer;
+  const back = h('button', { class: 'pill', onClick: () => {
+    if (current !== screen) return;
+    const menu = show(home());
+    menu.querySelector('.video-link').focus({ preventScroll: true });
+  } }, 'Back to maths');
+  const panel = h('div', { class: 'video-panel' });
+  const screen = h('div', { class: 'videos-screen' },
+    h('header', {}, back, h('h1', {}, 'Videos')), panel);
+
+  function removeFrame() {
+    clearTimeout(timer);
+    window.removeEventListener('message', ready);
+    frame?.remove();
+    frame = null;
+  }
+  function failed() {
+    if (current !== screen) return;
+    removeFrame();
+    panel.replaceChildren(
+      h('p', { role: 'status' }, navigator.onLine ? 'Can’t reach videos.' : 'Connect to the internet to watch videos.'),
+      h('button', { class: 'btn btn-yellow', onClick: load }, 'Try again'));
+  }
+  function ready(e) {
+    if (current !== screen || !frame || e.source !== frame.contentWindow ||
+        e.origin !== origin || e.data !== 'numbat-ready') return;
+    clearTimeout(timer);
+    window.removeEventListener('message', ready);
+    panel.querySelector('p')?.remove();
+    frame.style.visibility = 'visible';
+  }
+  function load() {
+    if (current !== screen) return;
+    removeFrame();
+    if (!navigator.onLine) return failed();
+    frame = h('iframe', { title: 'Video player', sandbox: 'allow-scripts allow-same-origin',
+      allow: 'fullscreen', allowfullscreen: true, referrerpolicy: 'no-referrer',
+      src: origin + '/inside', style: { visibility: 'hidden' } });
+    window.addEventListener('message', ready);
+    timer = setTimeout(failed, 15000);
+    panel.replaceChildren(h('p', { role: 'status' }, 'Loading videos…'), frame);
+  }
+  screen._leave = () => {
+    window.removeEventListener('offline', failed);
+    removeFrame();
+  };
+  show(screen);
+  window.addEventListener('offline', failed);
+  back.focus({ preventScroll: true });
+  load();
+}
+
 function home() {
   const name = store.getName();
   const st = store.getState();
@@ -165,34 +219,24 @@ function home() {
     : last ? `Ready for more sharing, ${name}?` : `Tap me and let's do some maths together, ${name}!`;
 
   let leaving = false;
-  const origin = "https://watch.deencreations.com";
-  const videos = h('a', {
-    class: 'pill video-link', href: origin + '/', target: '_blank', rel: 'noopener noreferrer',
-    'aria-describedby': 'video-hint', referrerpolicy: 'no-referrer', onClick: async (event) => {
-      if (leaving || current !== s || !navigator.onLine) {
-        event.preventDefault();
-        if (!navigator.onLine) toast('Connect to the internet to watch videos.');
-        return;
-      }
+  const videos = h('button', {
+    class: 'pill video-link', 'aria-describedby': 'video-hint', onClick: async () => {
+      if (leaving || current !== s) return;
+      leaving = true;
       clearTimeout(greeting);
       stopSpeech();
       stopEffects();
       if (camera.isOpen() || tutor.isLive()) {
-        event.preventDefault();
-        leaving = true;
         try {
           camera.close();
           await tutor.stop('left_screen');
-          toast('Tap Videos again to watch.');
         } catch {
-          toast('Close Pip and try again.');
-        } finally {
           leaving = false;
+          toast('Close Pip and try again.');
+          return;
         }
-        return;
       }
-      leaving = true;
-      setTimeout(() => { leaving = false; }, 800);
+      if (current === s) showVideos();
     },
   }, svg(icons.play), 'Videos');
 
@@ -227,7 +271,7 @@ function home() {
   const s = h('div', { class: 'home pip-home', dataset: { scroll: '1' } },
     h('div', { class: 'topbar' }, stars, book,
       h('div', { class: 'video-slot' }, videos),
-      h('span', { class: 'video-hint', id: 'video-hint' }, 'Videos open in your browser.'),
+      h('span', { class: 'video-hint', id: 'video-hint' }, 'Connect to the internet to watch.'),
       h('div', { class: 'spacer' }), grown),
     h('div', { class: 'home-hero' },
       h('button', { class: 'pip-hero-btn', 'aria-label': 'Talk to Pip', html: mascot(cap.blocked ? 'think' : 'happy', 'mascot is-idle'), onClick: () => (cap.blocked || !online ? null : startPip('lesson')) }),
